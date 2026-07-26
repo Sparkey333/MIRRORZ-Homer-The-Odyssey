@@ -1,2 +1,44 @@
-# MIRRORZ-Homer-The-Odyssey
-a real attempt at an epic movie remake to get Nolan and Elon attention at once, releasing clips and example materials strategically, what they would do back then to gays and lesbies. Not censored at all, but truth ful and tasteful. Brutal war, and slow motion scenes, new techniques, siilar to how the Matrix script came in with many new layers at 1s
+# MIRRORZ — Homer's Odyssey
+
+A serious attempt at an AI-generated epic retelling of the *Odyssey*, built to be shown — clips and proof-of-work released strategically rather than a deck full of promises.
+
+**Working title of the adaptation: *NOSTOS*.**
+
+## Creative intent
+
+- **Uncensored, but truthful and tasteful.** The ancient world was brutal and its sexual mores were not ours; the retelling doesn't sand that off, and it doesn't leer at it either. Depict what the source depicts, with the weight it actually carried.
+- **Brutal war, honestly staged.** Violence with consequence and aftermath, not choreography.
+- **Technique as an argument.** Slow motion, unusual coverage, and the layered-reveal structure that made the *Matrix* script land — the form should be doing work, not decorating.
+- **A modern transposition, not a costume drama.** Full genre-shift to a near-future maritime thriller, in the tradition of what *O Brother, Where Art Thou?* did with the Depression-era Delta — the "monsters" rebuilt as institutions.
+
+## Repository map
+
+| Path | What's in it |
+|---|---|
+| `docs/01-source-analysis.md` | What the two uploaded Odyssey editions actually are, and how they're being used |
+| `docs/04-adaptation-method.md` | **The method** — Trap / Trick / Cost / Icon, the repeatable Homer → scene loop |
+| `docs/05-model-selection.md` | Live-verified Higgsfield models, measured credit costs, budget reality |
+| `script/00-outline.md` | *NOSTOS* treatment — logline, cast mapping, Books I–XXIV beat sheet |
+| `script/01-sample-scene-polyphemus.md` | One scene taken all the way to annotated shots |
+| `pipeline/PIPELINE.md` | Script → scenes → shots → clips, with the three-tier iteration ladder |
+| `pipeline/tools/break_script.py` | Parses annotated scenes into shot lists, costs and generation payloads |
+| `pipeline/tools/models.py` | Verified model constraints and measured credit rates |
+| `pipeline/example_output/` | The sample scene, broken down end-to-end |
+
+## The process in one line
+
+Reduce a Book to **Trap / Trick / Cost / Icon** → transpose each invariant separately → break into scenes by location-and-time → break into shots by coverage grammar → generate cheap at draft, promote only on an explicit yes, finish only the survivors.
+
+## Quick start
+
+```bash
+python3 pipeline/tools/break_script.py script/01-sample-scene-polyphemus.md \
+    --out-csv  pipeline/example_output/shot_list.csv \
+    --out-json pipeline/example_output/clip_prompts.json
+```
+
+Prints a per-tier cost estimate and flags every shot that collides with a real model constraint. The JSON rows carry a `generation_payload` that can be handed straight to Higgsfield `generate_video`.
+
+## Status
+
+The method, the tooling and the model economics are done and verified against the live API. Still open: the adaptation-landscape research, the full story bible, and the first generated proof-of-concept clips.
