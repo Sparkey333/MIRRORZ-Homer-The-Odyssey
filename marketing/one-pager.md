@@ -49,7 +49,7 @@ This is a working repository, not a deck.
 | Draft tier | **1 cr/s** | Iteration is effectively free — a 9-shot, 90-second scene drafts for 90 |
 | 4K final, budget tier | **6 cr/s** | Kling at 4K — a quarter the cost of the premium tier |
 | 4K final, premium | **24 cr/s** | Native 21:9 scope |
-| **2-minute 4K trailer** | **~720** | **Reachable on the current balance** |
+| **2-minute 4K trailer** | **~720** | Reachable — but that's 73% of the current 986-credit balance |
 | 90-minute feature at premium 4K | ~129,600 | Not reachable, and we say so |
 
 The honest deliverable is a **fully drafted film** — every shot blocked and timed at draft tier — with final quality spent only on what actually gets shown. Anyone promising you a AI-generated feature at finish quality has not run the preflight.

@@ -1,6 +1,8 @@
 # Model Selection — Verified Against the Live Catalogue
 
-Everything here was read off the live Higgsfield catalogue (`models_explore`) and priced with real `get_cost` preflights, which return a price without submitting a job. **Verified 2026-07-26.** Account state at time of writing: **1,334 credits, Ultra plan.**
+Everything here was read off the live Higgsfield catalogue (`models_explore`) and priced with real `get_cost` preflights, which return a price without submitting a job. **Rates verified 2026-07-26.**
+
+**Balance: 986 credits, Ultra plan — checked 2026-07-27.** It was 1,334 the day before, and the percentages in the budget table below are computed against 986. Re-check the balance before planning any batch; unlike the per-second rates, it moves on its own.
 
 Re-verify before any large batch. Catalogues and prices move, and the numbers below drive real spending decisions.
 
@@ -72,7 +74,7 @@ So Kling is registered as **`final_budget`**: the right call for 16:9 action cov
 
 ### Draft is effectively free
 
-At 1 credit per second, the entire nine-shot, 90-second Polyphemus scene generates as draft for **90 credits** — under 7% of the current balance. There is no economic reason to be careful in draft, and every reason to be ruthless: generate four variations, throw three away, iterate blocking until it's right, and only then spend.
+At 1 credit per second, the entire nine-shot, 90-second Polyphemus scene generates as draft for **90 credits** — about 9% of the current balance. There is no economic reason to be careful in draft, and every reason to be ruthless: generate four variations, throw three away, iterate blocking until it's right, and only then spend.
 
 ---
 
@@ -80,18 +82,20 @@ At 1 credit per second, the entire nine-shot, 90-second Polyphemus scene generat
 
 Run the numbers before promising a feature film, because they are sobering.
 
-| Target | Approach | Credits | vs. 1,334 balance |
+| Target | Approach | Credits | vs. 986 balance |
 |---|---|---|---|
-| One 9-shot scene (90s), all draft | Seedance Mini 480p | **90** | 7% |
-| One 9-shot scene (90s), tiered as written | draft + refine + final | **800** | 60% |
-| 2-min trailer, all Cinema Studio 4K | 120s × 24 | **2,880** | 216% — out of reach |
-| 2-min trailer, all Kling 4K | 120s × 6 | **720** | 54% — **reachable** |
-| 90-min feature, all Cinema Studio 4K | 5,400s × 24 | **129,600** | ~97× the balance |
+| One 9-shot scene (90s), all draft | Seedance Mini 480p | **90** | 9% |
+| One 9-shot scene (90s), tiered as written | draft + refine + final | **800** | **81%** |
+| 2-min trailer, all Cinema Studio 4K | 120s × 24 | **2,880** | 292% — out of reach |
+| 2-min trailer, all Kling 4K | 120s × 6 | **720** | 73% — reachable, but it is the whole budget |
+| 90-min feature, all Cinema Studio 4K | 5,400s × 24 | **129,600** | ~131× the balance |
 
 Two conclusions worth stating plainly:
 
 1. **Generating a full feature at final quality is not financially reachable** at these rates, now or after a top-up of any reasonable size. The realistic deliverable is a fully drafted film — every shot blocked and timed at draft tier — with final quality spent only on the sequences that actually get shown.
-2. **A 4K trailer is reachable today**, on the current balance, if it's cut on Kling and reframed to scope rather than generated on Cinema Studio.
+2. **A 4K trailer is reachable today** — but only just, and only one way: cut on Kling and reframed to scope, it costs 720 against a 986 balance. That is 73% of everything available for a single deliverable, so it is a decision to make deliberately rather than drift into. Generated on Cinema Studio instead, the same trailer costs three times the balance.
+
+A third conclusion follows from the first two: **one tiered scene (800) and one 4K trailer (720) cannot both be paid for.** At the current balance they are alternatives, not a sequence.
 
 The tiering in `pipeline/PIPELINE.md` exists to make that split explicit rather than discovering it halfway through a batch.
 
