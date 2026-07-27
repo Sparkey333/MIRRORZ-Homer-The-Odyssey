@@ -107,6 +107,16 @@ python3 pipeline/tools/break_script.py script/01-sample-scene-polyphemus.md \
 
 See `pipeline/example_output/` for this run against our worked sample scene.
 
+`pipeline/tools/render_board.py` renders that JSON as a **shot board** — a single self-contained HTML page carrying the per-shot cards, prompts, configs and constraint warnings, the cost-by-tier table, and the scene's cost against the credit balance. It is the artifact to put in front of anyone who is not going to read a CSV.
+
+```bash
+python3 pipeline/tools/render_board.py pipeline/example_output/clip_prompts.json \
+    --out pipeline/example_output/board.html \
+    --balance 986
+```
+
+The board restates nothing: shot numbers come from the JSON and per-second rates from `models.py`, so it cannot drift from the tool that produced it. The one figure it cannot derive is the credit balance, which is why that is a flag rather than a constant — pass the live number, and treat the default as stale.
+
 ## Models this pipeline currently targets
 
 Verified against the live catalogue and priced with real `get_cost` preflights on **2026-07-26**. Constraints and measured rates live in `pipeline/tools/models.py`; the reasoning behind each choice is in `docs/05-model-selection.md`. Re-verify with `models_explore` before any large batch.

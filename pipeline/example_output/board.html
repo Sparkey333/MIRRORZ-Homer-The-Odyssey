@@ -1,0 +1,389 @@
+<title>NOSTOS — Polyphemus shot board</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --ground:#E9E7E1; --surface:#FDFCFA; --surface-2:#DFDDD5;
+  --ink:#12191D; --ink-2:#46545B; --ink-3:#7A878E; --rule:#CDCBC3;
+  --accent:#A84A18; --cool:#5E7178; --teal:#3E7A78; --warm:#9A6B10; --hot:#A8341C;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  --serif:Georgia,"Iowan Old Style","Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark) {
+  :root {
+    --ground:#0E161A; --surface:#16232A; --surface-2:#1E2E36;
+    --ink:#DFE6E8; --ink-2:#9DAAB1; --ink-3:#6E7E86; --rule:#26383F;
+    --accent:#D2703A; --cool:#7C9099; --teal:#5FA6A3; --warm:#D0A03C; --hot:#D4553A;
+  }
+}
+:root[data-theme="dark"] {
+  --ground:#0E161A; --surface:#16232A; --surface-2:#1E2E36;
+  --ink:#DFE6E8; --ink-2:#9DAAB1; --ink-3:#6E7E86; --rule:#26383F;
+  --accent:#D2703A; --cool:#7C9099; --teal:#5FA6A3; --warm:#D0A03C; --hot:#D4553A;
+}
+:root[data-theme="light"] {
+  --ground:#E9E7E1; --surface:#FDFCFA; --surface-2:#DFDDD5;
+  --ink:#12191D; --ink-2:#46545B; --ink-3:#7A878E; --rule:#CDCBC3;
+  --accent:#A84A18; --cool:#5E7178; --teal:#3E7A78; --warm:#9A6B10; --hot:#A8341C;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0; background:var(--ground); color:var(--ink);
+  font-family:var(--sans); line-height:1.5;
+  padding:clamp(1rem,4vw,3rem);
+}
+.wrap { max-width:60rem; margin:0 auto; display:flex; flex-direction:column; gap:1.75rem; }
+.lbl {
+  font-family:var(--mono); font-size:.68rem; letter-spacing:.09em;
+  text-transform:uppercase; color:var(--ink-3);
+}
+header.top { display:flex; flex-direction:column; gap:.4rem;
+  border-bottom:2px solid var(--ink); padding-bottom:1rem; }
+.eyebrow { font-family:var(--mono); font-size:.7rem; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--accent); }
+h1 { font-family:var(--serif); font-size:clamp(1.5rem,3.6vw,2.1rem);
+  margin:0; font-weight:400; text-wrap:balance; letter-spacing:-.01em; }
+.sub { color:var(--ink-2); font-size:.92rem; }
+.sub code { font-family:var(--mono); font-size:.85em; }
+
+.stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(7.5rem,1fr)); gap:1px;
+  background:var(--rule); border:1px solid var(--rule); }
+.stat { background:var(--surface); padding:.85rem 1rem; display:flex;
+  flex-direction:column; gap:.15rem; }
+.stat .v { font-family:var(--mono); font-size:1.5rem; font-variant-numeric:tabular-nums;
+  letter-spacing:-.02em; }
+.stat.alert .v { color:var(--hot); }
+
+.budget { background:var(--surface); border:1px solid var(--rule); padding:1.1rem 1.25rem;
+  display:flex; flex-direction:column; gap:.6rem; }
+.meter { height:.7rem; background:var(--surface-2); position:relative; overflow:hidden; }
+.meter .fill { position:absolute; inset:0 auto 0 0; width:81.1%;
+  background:var(--hot); }
+.budget .cap { display:flex; justify-content:space-between; gap:1rem;
+  font-family:var(--mono); font-size:.75rem; color:var(--ink-2);
+  font-variant-numeric:tabular-nums; }
+.budget p { margin:0; font-size:.88rem; color:var(--ink-2); max-width:58ch; }
+
+.panel { background:var(--surface); border:1px solid var(--rule); }
+.panel > h2 { font-family:var(--mono); font-size:.7rem; letter-spacing:.11em;
+  text-transform:uppercase; color:var(--ink-3); margin:0;
+  padding:.7rem 1.1rem; border-bottom:1px solid var(--rule); font-weight:500; }
+.scroll { overflow-x:auto; }
+table { border-collapse:collapse; width:100%; font-size:.88rem; }
+th,td { padding:.5rem 1.1rem; text-align:left; border-bottom:1px solid var(--rule); }
+tbody tr:last-child td, tbody tr:last-child th { border-bottom:0; }
+thead th { font-family:var(--mono); font-size:.66rem; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--ink-3); font-weight:500; }
+.num { text-align:right; font-family:var(--mono); font-variant-numeric:tabular-nums; }
+.strong { font-weight:600; }
+tbody th { font-weight:400; }
+tbody th code { font-family:var(--mono); font-size:.85em; }
+.dot { display:inline-block; width:.55rem; height:.55rem; margin-right:.5rem;
+  vertical-align:baseline; }
+.dot.cool{background:var(--cool)} .dot.teal{background:var(--teal)}
+.dot.warm{background:var(--warm)} .dot.hot{background:var(--hot)}
+
+.shots { display:flex; flex-direction:column; gap:.85rem; }
+.shot { background:var(--surface); border:1px solid var(--rule); position:relative;
+  padding:1rem 1.15rem 1.05rem; display:flex; flex-direction:column; gap:.6rem; }
+.shot.flagged { border-left:3px solid var(--warm); }
+.stripe { position:absolute; top:0; left:0; height:2px; width:var(--w); }
+.stripe.cool{background:var(--cool)} .stripe.teal{background:var(--teal)}
+.stripe.warm{background:var(--warm)} .stripe.hot{background:var(--hot)}
+.shot-head { display:flex; align-items:baseline; gap:.6rem; flex-wrap:wrap; }
+.grow { flex:1 1 auto; }
+.clip { font-family:var(--mono); font-size:.82rem; font-weight:600; }
+.type { font-family:var(--mono); font-size:.68rem; letter-spacing:.07em;
+  text-transform:uppercase; color:var(--ink-3); }
+.tier { font-family:var(--mono); font-size:.67rem; letter-spacing:.06em;
+  text-transform:uppercase; padding:.15rem .45rem; color:#fff; }
+.tier.cool{background:var(--cool)} .tier.teal{background:var(--teal)}
+.tier.warm{background:var(--warm)} .tier.hot{background:var(--hot)}
+.dur,.cred { font-family:var(--mono); font-size:.85rem;
+  font-variant-numeric:tabular-nums; }
+.cred { font-weight:600; min-width:3.4rem; text-align:right; }
+.unit { font-size:.7em; color:var(--ink-3); margin-left:.12rem; }
+.action { font-family:var(--serif); font-size:1rem; margin:0; max-width:64ch;
+  color:var(--ink); }
+.meta { display:flex; gap:.5rem 1rem; flex-wrap:wrap; align-items:baseline;
+  font-size:.85rem; }
+.meta .val { color:var(--ink-2); }
+.ref { font-family:var(--mono); font-size:.72rem; background:var(--surface-2);
+  padding:.1rem .35rem; margin-right:.25rem; }
+.segs { display:flex; gap:.45rem; flex-wrap:wrap; align-items:baseline; }
+.seg { font-family:var(--mono); font-size:.72rem; background:var(--surface-2);
+  padding:.15rem .4rem; color:var(--ink-2); }
+.chain { color:var(--accent); }
+.spec code { font-family:var(--mono); font-size:.73rem; color:var(--ink-2);
+  word-break:break-word; }
+.spec { display:flex; gap:.6rem; flex-wrap:wrap; align-items:baseline; }
+.warns { margin:0; padding:.55rem .8rem .55rem 2rem; background:var(--surface-2);
+  border-left:2px solid var(--warm); font-size:.83rem; color:var(--ink-2);
+  display:flex; flex-direction:column; gap:.3rem; }
+details { font-size:.85rem; }
+summary { font-family:var(--mono); font-size:.68rem; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--ink-3); cursor:pointer; }
+summary:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+pre { font-family:var(--mono); font-size:.78rem; white-space:pre-wrap;
+  background:var(--surface-2); padding:.7rem .85rem; margin:.5rem 0 0;
+  overflow-x:auto; color:var(--ink-2); line-height:1.55; }
+footer { font-size:.8rem; color:var(--ink-3); border-top:1px solid var(--rule);
+  padding-top:.9rem; }
+footer code { font-family:var(--mono); font-size:.9em; }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <span class="eyebrow">NOSTOS · Sequence 01</span>
+    <h1>EXT./INT. POLYPHEMUS RIG — NIGHT</h1>
+    <p class="sub">Live output of <code>break_script.py</code> over
+      <code>script/01-sample-scene-polyphemus.md</code>. Costs are the tool's estimates from
+      measured per-second rates — confirm with <code>get_cost</code> before submitting.
+      Nothing here has been generated; no credits spent.</p>
+  </header>
+
+  <section class="stats">
+    <div class="stat"><span class="lbl">Shots</span><span class="v">9</span></div>
+    <div class="stat"><span class="lbl">Calls</span><span class="v">10</span></div>
+    <div class="stat"><span class="lbl">Runtime</span><span class="v">90<span class="unit">s</span></span></div>
+    <div class="stat"><span class="lbl">Credits</span><span class="v">800</span></div>
+    <div class="stat alert"><span class="lbl">Warnings</span><span class="v">4</span></div>
+  </section>
+
+  <section class="budget">
+    <span class="lbl">Scene cost against available balance</span>
+    <div class="meter"><div class="fill"></div></div>
+    <div class="cap"><span>800 cr — this scene, tiered as written</span><span>81% of 986 cr</span></div>
+    <p>One scene consumes 81% of everything available. Generating the same 9 shots
+      entirely at draft costs 90 credits — which is why the
+      ladder starts cheap and promotes only survivors.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Cost by tier</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th scope="col">Tier</th><th scope="col" class="num">Shots</th>
+          <th scope="col" class="num">Seconds</th><th scope="col" class="num">Cr/s</th>
+          <th scope="col" class="num">Credits</th></tr></thead>
+        <tbody><tr><th scope="row"><span class="dot cool"></span><code>draft</code></th><td class="num">4</td><td class="num">35s</td><td class="num">1</td><td class="num strong">35</td></tr>
+<tr><th scope="row"><span class="dot teal"></span><code>final_budget</code></th><td class="num">1</td><td class="num">10s</td><td class="num">6</td><td class="num strong">60</td></tr>
+<tr><th scope="row"><span class="dot warm"></span><code>refine</code></th><td class="num">2</td><td class="num">25s</td><td class="num">9</td><td class="num strong">225</td></tr>
+<tr><th scope="row"><span class="dot hot"></span><code>final</code></th><td class="num">2</td><td class="num">20s</td><td class="num">24</td><td class="num strong">480</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="shots"><article class="shot flagged">
+  <div class="stripe cool" style="--w:8.3%"></div>
+  <header class="shot-head">
+    <code class="clip">S14_SH1</code>
+    <span class="type">WIDE / ESTABLISHING</span>
+    <span class="grow"></span>
+    <span class="tier cool">draft</span>
+    <span class="dur">20s</span>
+    <span class="cred">20<span class="unit">cr</span></span>
+  </header>
+  <p class="action">A derelict deep-sea rig looms out of fog, one massive rust-streaked radar dome rotating on its crown like a single unblinking eye. CHARACTER_REF: ODY&#x27;s launch idles below it, dwarfed by the structure.</p>
+  <div class="meta">
+    <span class="lbl">Camera</span><span class="val">slow drone push-in</span>
+    <span class="lbl">Refs</span><span class="val"><span class="ref">ODY</span></span>
+  </div>
+  <div class="segs"><span class="lbl">Split</span><span class="seg">S14_SH1A_v1 · 10s</span><span class="seg">S14_SH1B_v1 · 10s <span class="chain">chained</span></span></div>
+  <div class="spec"><span class="lbl">Config</span><code>seedance_2_0_mini · 480p · 21:9 · silent · image_references</code></div>
+  <ul class="warns"><li>20s exceeds Seedance 2.0 Mini&#x27;s 15s cap -- split into 2 chained segments (10+10s).</li></ul>
+  <details>
+    <summary>Generation prompt</summary>
+    <pre>A derelict deep-sea rig looms out of fog, one massive rust-streaked radar dome rotating on its crown like a single unblinking eye. Ody&#x27;s launch idles below it, dwarfed by the structure. Camera: WIDE / ESTABLISHING, slow drone push-in.</pre>
+  </details>
+</article>
+<article class="shot">
+  <div class="stripe cool" style="--w:2.1%"></div>
+  <header class="shot-head">
+    <code class="clip">S14_SH2</code>
+    <span class="type">MEDIUM</span>
+    <span class="grow"></span>
+    <span class="tier cool">draft</span>
+    <span class="dur">5s</span>
+    <span class="cred">5<span class="unit">cr</span></span>
+  </header>
+  <p class="action">CHARACTER_REF: ODY signals his crew to cut engines. Nobody speaks. Water slaps the hull.</p>
+  <div class="meta">
+    <span class="lbl">Camera</span><span class="val">handheld</span>
+    <span class="lbl">Refs</span><span class="val"><span class="ref">ODY</span></span>
+  </div>
+  
+  <div class="spec"><span class="lbl">Config</span><code>seedance_2_0_mini · 480p · 21:9 · silent · image_references</code></div>
+  
+  <details>
+    <summary>Generation prompt</summary>
+    <pre>Ody signals his crew to cut engines. Nobody speaks. Water slaps the hull. Camera: MEDIUM, handheld.</pre>
+  </details>
+</article>
+<article class="shot">
+  <div class="stripe cool" style="--w:2.1%"></div>
+  <header class="shot-head">
+    <code class="clip">S14_SH3</code>
+    <span class="type">CLOSE</span>
+    <span class="grow"></span>
+    <span class="tier cool">draft</span>
+    <span class="dur">5s</span>
+    <span class="cred">5<span class="unit">cr</span></span>
+  </header>
+  <p class="action">The radar dome&#x27;s single lens irises open with a mechanical shriek, swiveling toward the sound.</p>
+  <div class="meta">
+    <span class="lbl">Camera</span><span class="val">static</span>
+    
+  </div>
+  
+  <div class="spec"><span class="lbl">Config</span><code>seedance_2_0_mini · 480p · 21:9 · silent · image_references</code></div>
+  
+  <details>
+    <summary>Generation prompt</summary>
+    <pre>The radar dome&#x27;s single lens irises open with a mechanical shriek, swiveling toward the sound. Camera: CLOSE, static.</pre>
+  </details>
+</article>
+<article class="shot">
+  <div class="stripe cool" style="--w:2.1%"></div>
+  <header class="shot-head">
+    <code class="clip">S14_SH4</code>
+    <span class="type">INSERT</span>
+    <span class="grow"></span>
+    <span class="tier cool">draft</span>
+    <span class="dur">5s</span>
+    <span class="cred">5<span class="unit">cr</span></span>
+  </header>
+  <p class="action">CHARACTER_REF: ODY&#x27;s hand closes over the launch&#x27;s transponder unit and rips the feed out of it. The status light dies. On the rig&#x27;s distant threat display, the contact that was resolving into a vessel name blanks to UNIDENTIFIED.</p>
+  <div class="meta">
+    <span class="lbl">Camera</span><span class="val">static, tight on hands</span>
+    <span class="lbl">Refs</span><span class="val"><span class="ref">ODY</span></span>
+  </div>
+  
+  <div class="spec"><span class="lbl">Config</span><code>seedance_2_0_mini · 480p · 21:9 · silent · image_references</code></div>
+  
+  <details>
+    <summary>Generation prompt</summary>
+    <pre>Ody&#x27;s hand closes over the launch&#x27;s transponder unit and rips the feed out of it. The status light dies. On the rig&#x27;s distant threat display, the contact that was resolving into a vessel name blanks to UNIDENTIFIED. Camera: INSERT, static, tight on hands.</pre>
+  </details>
+</article>
+<article class="shot">
+  <div class="stripe warm" style="--w:56.2%"></div>
+  <header class="shot-head">
+    <code class="clip">S14_SH5</code>
+    <span class="type">WIDE</span>
+    <span class="grow"></span>
+    <span class="tier warm">refine</span>
+    <span class="dur">15s</span>
+    <span class="cred">135<span class="unit">cr</span></span>
+  </header>
+  <p class="action">Floodlights slam on in sequence around the rig&#x27;s perimeter, blinding white, as automated turret housings unfold from the hull like a body waking up.</p>
+  <div class="meta">
+    <span class="lbl">Camera</span><span class="val">whip pan then hold</span>
+    
+  </div>
+  
+  <div class="spec"><span class="lbl">Config</span><code>seedance_2_0 · 1080p · 21:9 · silent · image_references</code></div>
+  
+  <details>
+    <summary>Generation prompt</summary>
+    <pre>Floodlights slam on in sequence around the rig&#x27;s perimeter, blinding white, as automated turret housings unfold from the hull like a body waking up. Camera: WIDE, whip pan then hold.</pre>
+  </details>
+</article>
+<article class="shot">
+  <div class="stripe warm" style="--w:37.5%"></div>
+  <header class="shot-head">
+    <code class="clip">S14_SH6</code>
+    <span class="type">CLOSE</span>
+    <span class="grow"></span>
+    <span class="tier warm">refine</span>
+    <span class="dur">10s</span>
+    <span class="cred">90<span class="unit">cr</span></span>
+  </header>
+  <p class="action">CHARACTER_REF: ODY&#x27;s crew scrambles for the launch under strobing light and turret fire; two crew members go down before the rest clear the blast doors into the rig&#x27;s dark understructure.</p>
+  <div class="meta">
+    <span class="lbl">Camera</span><span class="val">handheld, chaotic</span>
+    <span class="lbl">Refs</span><span class="val"><span class="ref">ODY</span></span>
+  </div>
+  
+  <div class="spec"><span class="lbl">Config</span><code>seedance_2_0 · 1080p · 21:9 · silent · image_references</code></div>
+  
+  <details>
+    <summary>Generation prompt</summary>
+    <pre>Ody&#x27;s crew scrambles for the launch under strobing light and turret fire; two crew members go down before the rest clear the blast doors into the rig&#x27;s dark understructure. Camera: CLOSE, handheld, chaotic.</pre>
+  </details>
+</article>
+<article class="shot flagged">
+  <div class="stripe hot" style="--w:100.0%"></div>
+  <header class="shot-head">
+    <code class="clip">S14_SH7</code>
+    <span class="type">MEDIUM</span>
+    <span class="grow"></span>
+    <span class="tier hot">final</span>
+    <span class="dur">10s</span>
+    <span class="cred">240<span class="unit">cr</span></span>
+  </header>
+  <p class="action">Inside, in the dark, CHARACTER_REF: ODY finds the rig&#x27;s exposed cooling core — the one unshielded point beneath that single sensor eye — and jams a charge into it by hand while the whole structure groans awake around him.</p>
+  <div class="meta">
+    <span class="lbl">Camera</span><span class="val">steady, low angle</span>
+    <span class="lbl">Refs</span><span class="val"><span class="ref">ODY</span></span>
+  </div>
+  
+  <div class="spec"><span class="lbl">Config</span><code>cinematic_studio_3_0 · 4k · 21:9 · audio · start_image</code></div>
+  <ul class="warns"><li>Cinema Studio Video 3.0 has no image_references role; identity for ODY pins only the first frame via start_image and can drift across the clip.</li></ul>
+  <details>
+    <summary>Generation prompt</summary>
+    <pre>Inside, in the dark, Ody finds the rig&#x27;s exposed cooling core — the one unshielded point beneath that single sensor eye — and jams a charge into it by hand while the whole structure groans awake around him. Camera: MEDIUM, steady, low angle.</pre>
+  </details>
+</article>
+<article class="shot">
+  <div class="stripe hot" style="--w:100.0%"></div>
+  <header class="shot-head">
+    <code class="clip">S14_SH8</code>
+    <span class="type">WIDE</span>
+    <span class="grow"></span>
+    <span class="tier hot">final</span>
+    <span class="dur">10s</span>
+    <span class="cred">240<span class="unit">cr</span></span>
+  </header>
+  <p class="action">The sensor dome blows outward in a single violent flash; every floodlight on the rig dies at once, and the ocean goes fully dark and silent.</p>
+  <div class="meta">
+    <span class="lbl">Camera</span><span class="val">slow motion on detonation, then hard cut to black</span>
+    
+  </div>
+  
+  <div class="spec"><span class="lbl">Config</span><code>cinematic_studio_3_0 · 4k · 21:9 · audio · start_image</code></div>
+  
+  <details>
+    <summary>Generation prompt</summary>
+    <pre>The sensor dome blows outward in a single violent flash; every floodlight on the rig dies at once, and the ocean goes fully dark and silent. Camera: WIDE, slow motion on detonation, then hard cut to black.</pre>
+  </details>
+</article>
+<article class="shot flagged">
+  <div class="stripe teal" style="--w:25.0%"></div>
+  <header class="shot-head">
+    <code class="clip">S14_SH9</code>
+    <span class="type">MEDIUM</span>
+    <span class="grow"></span>
+    <span class="tier teal">final_budget</span>
+    <span class="dur">10s</span>
+    <span class="cred">60<span class="unit">cr</span></span>
+  </header>
+  <p class="action">Half a mile out and safe, CHARACTER_REF: ODY takes the handset and puts his real callsign on the open channel — deliberately, unhurried, so the dying rig&#x27;s recorders will have it. His second-in-command stares at him. The channel hisses. Somewhere on the far end of it, someone writes the name down.</p>
+  <div class="meta">
+    <span class="lbl">Camera</span><span class="val">slow push, handheld</span>
+    <span class="lbl">Refs</span><span class="val"><span class="ref">ODY</span></span>
+  </div>
+  
+  <div class="spec"><span class="lbl">Config</span><code>kling3_0 · 4k · 16:9 · audio · start_image</code></div>
+  <ul class="warns"><li>Kling v3.0 cannot render 21:9; falling back to 16:9 -- needs a crop or `reframe` pass to match project scope.</li><li>Kling v3.0 has no image_references role; identity for ODY pins only the first frame via start_image and can drift across the clip.</li></ul>
+  <details>
+    <summary>Generation prompt</summary>
+    <pre>Half a mile out and safe, Ody takes the handset and puts his real callsign on the open channel — deliberately, unhurried, so the dying rig&#x27;s recorders will have it. His second-in-command stares at him. The channel hisses. Somewhere on the far end of it, someone writes the name down. Camera: MEDIUM, slow push, handheld.</pre>
+  </details>
+</article></section>
+
+  <footer>Generated from <code>clip_prompts.json</code>. Stripe length is each shot's cost
+    relative to the most expensive shot; tier colour follows the measured per-second rate.
+    4 constraint warnings across 3 shots.
+    Balance last checked 2026-07-27 — it moves; re-check before quoting.</footer>
+</div>

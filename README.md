@@ -25,8 +25,9 @@ A serious attempt at an AI-generated epic retelling of the *Odyssey*, built to b
 | `script/01-sample-scene-polyphemus.md` | One scene taken all the way to annotated shots |
 | `pipeline/PIPELINE.md` | Script → scenes → shots → clips, with the three-tier iteration ladder |
 | `pipeline/tools/break_script.py` | Parses annotated scenes into shot lists, costs and generation payloads |
+| `pipeline/tools/render_board.py` | Renders that breakdown as a self-contained HTML shot board |
 | `pipeline/tools/models.py` | Verified model constraints and measured credit rates |
-| `pipeline/example_output/` | The sample scene, broken down end-to-end |
+| `pipeline/example_output/` | The sample scene, broken down end-to-end, plus the rendered board |
 
 ## The process in one line
 
@@ -41,6 +42,13 @@ python3 pipeline/tools/break_script.py script/01-sample-scene-polyphemus.md \
 ```
 
 Prints a per-tier cost estimate and flags every shot that collides with a real model constraint. The JSON rows carry a `generation_payload` that can be handed straight to Higgsfield `generate_video`.
+
+```bash
+python3 pipeline/tools/render_board.py pipeline/example_output/clip_prompts.json \
+    --out pipeline/example_output/board.html --balance 986
+```
+
+Renders the same breakdown as a shot board — one HTML file, no assets, openable in a browser. Every number on it is read from the JSON or from `models.py`; the credit balance is a flag because it is the one figure here that moves on its own.
 
 ## The differentiation, in one paragraph
 
