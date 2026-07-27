@@ -9,7 +9,13 @@ A special-operations commander, presumed dead after a black-ops raid earns him a
 
 ## Why this, and not another sword-and-sandals epic
 
-Troy (2004) and the classical tradition generally stay in period — updated dialogue in ancient armor. That's not what "modern retelling" should mean here. We're taking the full genre-transposition swing that *O Brother, Where Art Thou?* took with the Depression-era Mississippi Delta, at feature scale: a near-future maritime thriller and corporate-war-crime homecoming drama, where the "monsters" are rebuilt as institutions — a rogue defense AI, a biotech lab, a weather-data broker, a private military. `docs/02-adaptation-landscape.md` has the fuller research on prior adaptations (and on Christopher Nolan's 2026 film) once that lands — this section will get sharpened against it.
+Every screen *Odyssey* but one has stayed in period — Camerini's 1954 *Ulysses*, Konchalovsky's 1997 miniseries, Pasolini's *The Return* (2024), and now Nolan's 2026 film. The exception, *O Brother, Where Art Thou?*, transposes loosely, comically, and in 106 minutes. **Nobody has taken the full genre-transposition swing at feature scale and full scope.**
+
+So we take it: a near-future maritime thriller and corporate-war-crime homecoming drama, where the "monsters" are rebuilt as institutions — a rogue defense AI, a biotech lab, a weather-data broker, a private military.
+
+And there is a second, sharper gap. **No screen version has kept the testimony frame** — Books IX–XII as Odysseus *talking*, to hosts he needs something from, about events no surviving witness can corroborate. Konchalovsky re-ordered it into chronology; Pasolini started after it; Nolan cut the Phaeacians outright and replaced the frame with amnesia. A classicist reviewing the 2026 film listed what was missing as "no 'Noman' trick, no rapt Phaeacian audience, and no Cretan tales" — which is, precisely, the three things this project is built on.
+
+Full research and figures: `docs/02-adaptation-landscape.md`. The frame itself, and how its seams get staged: `docs/03-story-bible.md` §1.
 
 ## Themes
 
@@ -41,6 +47,8 @@ Roughly 10–15 years from now. Coastal climate migration has fractured maritime
 
 ## Beat sheet (Books I–XXIV, compressed)
 
+*Grouped into the four movements defined in `docs/03-story-bible.md` §4: **I — The Search** (I–IV) · **II — The Release** (V–VIII) · **III — The Testimony** (IX–XII) · **IV — The Return** (XIII–XXIV).*
+
 - **I–IV (Telemachy):** Leo, worn down by the board's slow-motion coup, goes looking for anyone who last had contact with his father's convoy — Pappou Nestor's bar, then the Menelaou-Hellis estate, where he learns his father is alive and being held somewhere.
 - **V:** Ody, seven years into being marooned with Kalypso, is finally released after Athena calls in a favor.
 - **VI–VIII:** Ody washes up half-dead on neutral ground — a maritime tribunal / relief flotilla, our Phaeacians — and, to be granted passage home, has to tell his story to a room that isn't sure it believes him.
@@ -51,4 +59,6 @@ Roughly 10–15 years from now. Coastal climate migration has fractured maritime
 
 ## What's next
 
-`docs/03-story-bible.md` will expand this into full world/character/tone documentation once the adaptation-landscape research is back, so the differentiation from Troy, O Brother, and Nolan's 2026 film is explicit rather than assumed.
+`docs/03-story-bible.md` expands this into full world, character and tone documentation — the tribunal frame and its six seam devices, the gods-as-institutions rule, the content rules for the violence and the sex, the per-movement visual language, and the reference sheets that have to exist before anything gets generated.
+
+This outline stays the beat-level map; the bible is what a scene gets checked against before it's written.

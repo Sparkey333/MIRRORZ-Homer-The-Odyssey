@@ -16,9 +16,12 @@ A serious attempt at an AI-generated epic retelling of the *Odyssey*, built to b
 | Path | What's in it |
 |---|---|
 | `docs/01-source-analysis.md` | What the two uploaded Odyssey editions actually are, and how they're being used |
+| `docs/02-adaptation-landscape.md` | Every prior screen *Odyssey*, what Nolan's 2026 film cut, and where that leaves a lane |
+| `docs/03-story-bible.md` | **The bible** — the tribunal frame, the world, the cast, the content rules, the look |
 | `docs/04-adaptation-method.md` | **The method** — Trap / Trick / Cost / Icon, the repeatable Homer → scene loop |
 | `docs/05-model-selection.md` | Live-verified Higgsfield models, measured credit costs, budget reality |
 | `script/00-outline.md` | *NOSTOS* treatment — logline, cast mapping, Books I–XXIV beat sheet |
+| `marketing/one-pager.md` | The pitch, with the honest numbers and the release ladder |
 | `script/01-sample-scene-polyphemus.md` | One scene taken all the way to annotated shots |
 | `pipeline/PIPELINE.md` | Script → scenes → shots → clips, with the three-tier iteration ladder |
 | `pipeline/tools/break_script.py` | Parses annotated scenes into shot lists, costs and generation payloads |
@@ -39,6 +42,12 @@ python3 pipeline/tools/break_script.py script/01-sample-scene-polyphemus.md \
 
 Prints a per-tier cost estimate and flags every shot that collides with a real model constraint. The JSON rows carry a `generation_payload` that can be handed straight to Higgsfield `generate_video`.
 
+## The differentiation, in one paragraph
+
+Nolan's *The Odyssey* opened 17 July 2026 to $263.7M worldwide and 95% on Rotten Tomatoes. It is the definitive period-spectacle version, and it **cut the Phaeacians** — and with them the frame in which Books IX–XII are not narration but *Odysseus talking*, to hosts he needs passage from, about events no surviving witness can corroborate. A classicist's review listed what was missing as "no 'Noman' trick, no rapt Phaeacian audience, and no Cretan tales." Those are the three things this project is built on, and no screen *Odyssey* — 1954, 1997, 2000, 2024, 2026 — has kept them. See `docs/02-adaptation-landscape.md`.
+
 ## Status
 
-The method, the tooling and the model economics are done and verified against the live API. Still open: the adaptation-landscape research, the full story bible, and the first generated proof-of-concept clips.
+The method, the tooling, the model economics, the adaptation-landscape research, the story bible and the pitch are done — the research verified against live sources in July 2026, the economics against the live API.
+
+Still open: **the first generated proof-of-concept clips.** Everything needed to generate them exists; what's left is spending credits, in the order set out in `marketing/one-pager.md`.

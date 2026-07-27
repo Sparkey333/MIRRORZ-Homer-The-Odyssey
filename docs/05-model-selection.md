@@ -72,7 +72,7 @@ So Kling is registered as **`final_budget`**: the right call for 16:9 action cov
 
 ### Draft is effectively free
 
-At 1 credit per second, the entire seven-shot Polyphemus scene generates as draft for **30 credits** — about 2% of the current balance. There is no economic reason to be careful in draft, and every reason to be ruthless: generate four variations, throw three away, iterate blocking until it's right, and only then spend.
+At 1 credit per second, the entire nine-shot, 90-second Polyphemus scene generates as draft for **90 credits** — under 7% of the current balance. There is no economic reason to be careful in draft, and every reason to be ruthless: generate four variations, throw three away, iterate blocking until it's right, and only then spend.
 
 ---
 
@@ -82,8 +82,8 @@ Run the numbers before promising a feature film, because they are sobering.
 
 | Target | Approach | Credits | vs. 1,334 balance |
 |---|---|---|---|
-| One 7-shot scene, all draft | Seedance Mini 480p | **30** | 2% |
-| One 7-shot scene, tiered as written | draft + refine + final | **735** | 55% |
+| One 9-shot scene (90s), all draft | Seedance Mini 480p | **90** | 7% |
+| One 9-shot scene (90s), tiered as written | draft + refine + final | **800** | 60% |
 | 2-min trailer, all Cinema Studio 4K | 120s × 24 | **2,880** | 216% — out of reach |
 | 2-min trailer, all Kling 4K | 120s × 6 | **720** | 54% — **reachable** |
 | 90-min feature, all Cinema Studio 4K | 5,400s × 24 | **129,600** | ~97× the balance |

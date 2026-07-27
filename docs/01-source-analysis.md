@@ -27,4 +27,4 @@ Per the brief — *"consider these materials for original language and then most
 ## What's still open
 
 - The exact upper bound of book coverage in the uploaded volume beyond Book XII was not pinned down precisely (OCR quality makes further automated verification unreliable past this point) — not load-bearing for this project since our narrative reference for Books XIII–XXIV comes from general classical-reception knowledge anyway, not this file.
-- `docs/02-adaptation-landscape.md` and `docs/03-story-bible.md` are being filled in as research on prior adaptations and Christopher Nolan's 2026 film comes back — see the project README for current status.
+- `docs/02-adaptation-landscape.md` and `docs/03-story-bible.md` have since landed. The thread flagged above — this edition as a monument to how mediated "the original" already is — is picked up in `docs/03-story-bible.md` §7, where it turns out to be the reason the on-screen tribunal transcript exists.
