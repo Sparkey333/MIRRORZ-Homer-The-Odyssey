@@ -45,7 +45,7 @@ Prints a per-tier cost estimate and flags every shot that collides with a real m
 
 ```bash
 python3 pipeline/tools/render_board.py pipeline/example_output/clip_prompts.json \
-    --out pipeline/example_output/board.html --balance 986
+    --out pipeline/example_output/board.html --balance 70.6
 ```
 
 Renders the same breakdown as a shot board — one HTML file, no assets, openable in a browser. Every number on it is read from the JSON or from `models.py`; the credit balance is a flag because it is the one figure here that moves on its own.
@@ -59,3 +59,5 @@ Nolan's *The Odyssey* opened 17 July 2026 to $263.7M worldwide and 95% on Rotten
 The method, the tooling, the model economics, the adaptation-landscape research, the story bible and the pitch are done — the research verified against live sources in July 2026, the economics against the live API.
 
 Still open: **the first generated proof-of-concept clips.** Everything needed to generate them exists; what's left is spending credits, in the order set out in `marketing/one-pager.md`.
+
+The constraint on that is now the balance rather than the method. It has fallen **1,334 → 986 → 70.6 in two days**, which puts even the all-draft Polyphemus scene (90 credits) out of reach and makes the affordable unit of work a handful of shots rather than a scene. The measured per-second rates are unchanged; re-check the balance with `balance` before planning any batch, and treat every percentage in these docs as of its stated date.

@@ -14,7 +14,7 @@ models.TIERS. Nothing is restated here that could drift.
 Usage:
     python3 pipeline/tools/render_board.py pipeline/example_output/clip_prompts.json \
         --out pipeline/example_output/board.html \
-        --balance 986
+        --balance 70.6
 """
 from __future__ import annotations
 
@@ -31,7 +31,7 @@ from models import TIERS  # noqa: E402
 # The credit balance is the one figure in this project that moves on its own,
 # so it is an argument rather than a constant. Default is the balance last
 # checked against the live API; re-check rather than trusting it from here.
-DEFAULT_BALANCE = 986.0
+DEFAULT_BALANCE = 70.6
 BALANCE_CHECKED = "2026-07-27"
 
 # Cheap reads cool, expensive reads hot. Assigned by rank on the measured
@@ -66,6 +66,37 @@ def build(shots: list[dict], balance: float) -> str:
     peak = max((s["est_credits"] for s in shots), default=0) or 1
     scene = shots[0]["scene_slug"] if shots else ""
     pct = total / balance * 100 if balance else 0
+
+    # Past 100% a percentage stops being readable -- "1133% of the balance" is
+    # a number you have to convert in your head, and the meter is pinned flat
+    # either way. Over budget, say it as a multiple and as what it would take.
+    over = pct > 100 and balance
+    bal_txt = f"{balance:.1f}" if balance < 100 else f"{balance:.0f}"
+    share = f"{total / balance:.1f}× the balance" if over else f"{pct:.0f}%"
+    cap_right = (
+        f"{total / balance:.1f}× the {bal_txt} cr balance"
+        if over
+        else f"{pct:.0f}% of {bal_txt} cr"
+    )
+    draft_only = runtime  # all-draft cost, at the measured 1 cr/s
+    if over:
+        note = (
+            f"This scene costs {share} — it cannot be generated as written. "
+            f"The same {len(shots)} shots entirely at draft cost {draft_only} credits, "
+            + (
+                f"which still does not fit."
+                if draft_only > balance
+                else f"which does fit, with {balance - draft_only:.0f} left over."
+            )
+            + " The ladder starts cheap and promotes only survivors; at this balance"
+            " the affordable unit is a handful of shots, not a scene."
+        )
+    else:
+        note = (
+            f"One scene consumes {share} of everything available. Generating the same "
+            f"{len(shots)} shots entirely at draft costs {draft_only} credits — which is "
+            "why the ladder starts cheap and promotes only survivors."
+        )
 
     by_tier: dict[str, dict] = {}
     for s in shots:
@@ -294,10 +325,8 @@ footer code {{ font-family:var(--mono); font-size:.9em; }}
   <section class="budget">
     <span class="lbl">Scene cost against available balance</span>
     <div class="meter"><div class="fill"></div></div>
-    <div class="cap"><span>{total:.0f} cr — this scene, tiered as written</span><span>{pct:.0f}% of {balance:.0f} cr</span></div>
-    <p>One scene consumes {pct:.0f}% of everything available. Generating the same {len(shots)} shots
-      entirely at draft costs {runtime} credits — which is why the
-      ladder starts cheap and promotes only survivors.</p>
+    <div class="cap"><span>{total:.0f} cr — this scene, tiered as written</span><span>{cap_right}</span></div>
+    <p>{note}</p>
   </section>
 
   <section class="panel">

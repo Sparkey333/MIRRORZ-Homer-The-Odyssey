@@ -49,19 +49,22 @@ This is a working repository, not a deck.
 | Draft tier | **1 cr/s** | Iteration is effectively free — a 9-shot, 90-second scene drafts for 90 |
 | 4K final, budget tier | **6 cr/s** | Kling at 4K — a quarter the cost of the premium tier |
 | 4K final, premium | **24 cr/s** | Native 21:9 scope |
-| **2-minute 4K trailer** | **~720** | Reachable — but that's 73% of the current 986-credit balance |
+| **2-minute 4K trailer** | **~720** | Not reachable at the current balance — see below |
 | 90-minute feature at premium 4K | ~129,600 | Not reachable, and we say so |
 
 The honest deliverable is a **fully drafted film** — every shot blocked and timed at draft tier — with final quality spent only on what actually gets shown. Anyone promising you a AI-generated feature at finish quality has not run the preflight.
 
+**The balance, as of the last check: 70.6 credits.** It was 1,334 two days ago and 986 earlier the same day. At 70.6 the whole ladder below shifts down a rung — the drafted scene alone is 90 credits, which no longer fits — so what ships first is a **handful of shots chosen for what they prove**. The rates are measured and stable; the balance is the variable, and it is currently the binding constraint on everything here.
+
 ## Release ladder
 
-Proof-of-work released in order of what it proves, not what looks best.
+Proof-of-work released in order of what it proves, not what looks best. Costs are against the rates above; reachability is against the 70.6 balance.
 
-1. **The Polyphemus scene, drafted** — nine shots, 90 seconds, the whole Trap/Trick/Cost/Icon arc, for about 90 credits. Proves the method and the pipeline in one artifact.
-2. **The "Nobody" beat at 4K** — the transponder kill and the threat display blanking to UNIDENTIFIED. The single shot that carries the entire differentiation argument.
-3. **The testimony bracket** — one wandering, cut against the tribunal room, with the transcript diverging. Proves the frame, which is the thing nobody else is doing.
-4. **The 2-minute trailer.**
+1. **The Trap and the Trick, drafted** — the first four shots (35 seconds, **35 credits**): the rig looming out of fog, the engines cut, the sensor eye opening, and the transponder ripped out. Proves the method and the pipeline end-to-end, and leaves enough balance to iterate every shot once. **Reachable now.**
+2. **The "Nobody" beat at 4K** — the transponder kill and the threat display blanking to UNIDENTIFIED, promoted to Kling 4K for **30 credits**. The single shot that carries the entire differentiation argument. **Reachable now, but not alongside (1).**
+3. **The full Polyphemus scene, drafted** — nine shots, 90 seconds, the whole Trap/Trick/Cost/Icon arc, for **90 credits**. Needs a top-up.
+4. **The testimony bracket** — one wandering, cut against the tribunal room, with the transcript diverging. Proves the frame, which is the thing nobody else is doing.
+5. **The 2-minute trailer** — 720 credits on Kling. Roughly ten times the current balance.
 
 ## What we're not claiming
 

@@ -2,7 +2,7 @@
 
 Everything here was read off the live Higgsfield catalogue (`models_explore`) and priced with real `get_cost` preflights, which return a price without submitting a job. **Rates verified 2026-07-26.**
 
-**Balance: 986 credits, Ultra plan — checked 2026-07-27.** It was 1,334 the day before, and the percentages in the budget table below are computed against 986. Re-check the balance before planning any batch; unlike the per-second rates, it moves on its own.
+**Balance: 70.6 credits, Ultra plan — checked 2026-07-27, late.** It was 1,334 on 2026-07-26 and 986 earlier the same day this was re-checked. The percentages in the budget table below are computed against 70.6. Re-check the balance before planning any batch — it has now moved twice in two days, by an order of magnitude, and unlike the per-second rates it moves without anything in this repo touching it.
 
 Re-verify before any large batch. Catalogues and prices move, and the numbers below drive real spending decisions.
 
@@ -72,9 +72,11 @@ What Kling gives up for that 4× saving is real, though, and it is why it isn't 
 
 So Kling is registered as **`final_budget`**: the right call for 16:9 action coverage where 4K matters more than scope framing, and for volume work where four Kling shots beat one Cinema Studio shot. Cinema Studio stays the choice for hero shots that need native scope and genre control.
 
-### Draft is effectively free
+### Draft is cheap per second, which is not the same as free
 
-At 1 credit per second, the entire nine-shot, 90-second Polyphemus scene generates as draft for **90 credits** — about 9% of the current balance. There is no economic reason to be careful in draft, and every reason to be ruthless: generate four variations, throw three away, iterate blocking until it's right, and only then spend.
+At 1 credit per second, the entire nine-shot, 90-second Polyphemus scene generates as draft for **90 credits**. The point of the draft tier is that a second of it costs a hundredth of a second of hero coverage, so blocking can be got wrong repeatedly and cheaply — generate four variations, throw three away, iterate until it's right, and only then spend.
+
+That argument holds per second and says nothing about whether the balance covers it. At **70.6 credits**, it does not: drafting this one scene costs 1.3× everything available. The draft tier makes iteration cheap; it does not make a scene free, and at this balance the unit of work is a **handful of shots**, not a scene.
 
 ---
 
@@ -82,20 +84,30 @@ At 1 credit per second, the entire nine-shot, 90-second Polyphemus scene generat
 
 Run the numbers before promising a feature film, because they are sobering.
 
-| Target | Approach | Credits | vs. 986 balance |
+| Target | Approach | Credits | vs. 70.6 balance |
 |---|---|---|---|
-| One 9-shot scene (90s), all draft | Seedance Mini 480p | **90** | 9% |
-| One 9-shot scene (90s), tiered as written | draft + refine + final | **800** | **81%** |
-| 2-min trailer, all Cinema Studio 4K | 120s × 24 | **2,880** | 292% — out of reach |
-| 2-min trailer, all Kling 4K | 120s × 6 | **720** | 73% — reachable, but it is the whole budget |
-| 90-min feature, all Cinema Studio 4K | 5,400s × 24 | **129,600** | ~131× the balance |
+| One 9-shot scene (90s), all draft | Seedance Mini 480p | **90** | **127% — no longer reachable** |
+| One 9-shot scene (90s), tiered as written | draft + refine + final | **800** | ~11× the balance |
+| 2-min trailer, all Kling 4K | 120s × 6 | **720** | ~10× the balance |
+| 2-min trailer, all Cinema Studio 4K | 120s × 24 | **2,880** | ~41× the balance |
+| 90-min feature, all Cinema Studio 4K | 5,400s × 24 | **129,600** | ~1,836× the balance |
 
-Two conclusions worth stating plainly:
+What the balance *does* cover, which is the more useful table now:
+
+| Reachable today | Credits | Leaves |
+|---|---|---|
+| The four draft-tier shots (SH1–SH4, 35s) — the Trap and the Trick | **35** | 35 — enough to iterate every one of them once |
+| The "Nobody" beat (SH4, 5s) promoted to 4K on Kling | **30** | 40 |
+| Any 70 seconds of draft coverage | **70** | 0.6 — no retries |
+| One 10s hero shot at `final` (Cinema Studio 4K) | 240 | — out of reach |
+
+Three conclusions worth stating plainly:
 
 1. **Generating a full feature at final quality is not financially reachable** at these rates, now or after a top-up of any reasonable size. The realistic deliverable is a fully drafted film — every shot blocked and timed at draft tier — with final quality spent only on the sequences that actually get shown.
-2. **A 4K trailer is reachable today** — but only just, and only one way: cut on Kling and reframed to scope, it costs 720 against a 986 balance. That is 73% of everything available for a single deliverable, so it is a decision to make deliberately rather than drift into. Generated on Cinema Studio instead, the same trailer costs three times the balance.
+2. **A 4K trailer is no longer reachable.** At 720 credits on Kling it was 73% of the 986 balance and a deliberate decision; at 70.6 it is ten times everything available. It goes back on the list only after a top-up.
+3. **Neither a tiered scene nor a drafted one can be paid for.** Even the all-draft scene, the cheapest complete artifact this project can produce, is 1.3× the balance. The first rung of the release ladder in `marketing/one-pager.md` — "the Polyphemus scene, drafted, for about 90 credits" — is written against a balance that no longer exists.
 
-A third conclusion follows from the first two: **one tiered scene (800) and one 4K trailer (720) cannot both be paid for.** At the current balance they are alternatives, not a sequence.
+The unit of work that fits today is a **handful of shots chosen for what they prove**, not a scene. Two candidates, both costed above: the four draft-tier shots, which carry the Trap and the Trick and leave iteration room; or SH4 alone at 4K, which is the "Nobody" beat and the single shot carrying the differentiation argument.
 
 The tiering in `pipeline/PIPELINE.md` exists to make that split explicit rather than discovering it halfway through a batch.
 

@@ -72,7 +72,8 @@ This keeps faces, costumes and sets consistent across dozens of independently-ge
 ## 6. Cost strategy
 
 - **Preflight, don't guess.** Every `generate_video`/`generate_image` call accepts `get_cost: true`, which returns the credit cost without submitting a job. It's free and instant. Use it before any `final` submission and before any batch over ~10 clips. `break_script.py` prints an estimate for a whole scene up front, but the estimate is derived from measured rates — the preflight is the authority.
-- **Know what the scene costs before you start it.** The nine-shot, 90-second Polyphemus scene runs **90 credits as all-draft** and **800 credits tiered as written** — the latter being 81% of the 986-credit balance for a single scene. Those ratios, not the absolute numbers, are the thing to internalise: **per second, draft → final is a 24× multiplier**, and this scene's particular tier mix lands at ~9× its all-draft cost. Re-run the tool after any scene edit; these figures move whenever a shot is added or re-tiered.
+- **Know what the scene costs before you start it.** The nine-shot, 90-second Polyphemus scene runs **90 credits as all-draft** and **800 credits tiered as written**. Those ratios, not the absolute numbers, are the thing to internalise: **per second, draft → final is a 24× multiplier**, and this scene's particular tier mix lands at ~9× its all-draft cost. Re-run the tool after any scene edit; these figures move whenever a shot is added or re-tiered.
+- **Check the balance separately, and don't infer it from this page.** It has moved by an order of magnitude twice in two days (1,334 → 986 → 70.6) without anything in this repo touching it. At the balance last checked, even the all-draft scene is out of reach — so the affordable unit of work is a handful of shots, not a scene. See the reachability table in `docs/05-model-selection.md`, and re-check before trusting that too.
 - **Silence is free-ish.** Keep Tier 0 audio off (`generate_audio: false` / `sound: 'off'`) — audio adds cost/complexity for zero benefit while you're only testing blocking.
 - **Batch variations, don't loop calls.** Use the `count` parameter (up to 4) to get several attempts at a shot in a single call, then pick a winner, instead of firing sequential single-result calls.
 - **Never re-design a character.** Reuse the locked reference stills from §4 — regenerating a face/costume from scratch every shot is both more expensive and less consistent than reusing a reference.
@@ -112,7 +113,7 @@ See `pipeline/example_output/` for this run against our worked sample scene.
 ```bash
 python3 pipeline/tools/render_board.py pipeline/example_output/clip_prompts.json \
     --out pipeline/example_output/board.html \
-    --balance 986
+    --balance 70.6
 ```
 
 The board restates nothing: shot numbers come from the JSON and per-second rates from `models.py`, so it cannot drift from the tool that produced it. The one figure it cannot derive is the credit balance, which is why that is a flag rather than a constant — pass the live number, and treat the default as stale.

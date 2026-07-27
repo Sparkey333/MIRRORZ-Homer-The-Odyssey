@@ -57,7 +57,7 @@ h1 { font-family:var(--serif); font-size:clamp(1.5rem,3.6vw,2.1rem);
 .budget { background:var(--surface); border:1px solid var(--rule); padding:1.1rem 1.25rem;
   display:flex; flex-direction:column; gap:.6rem; }
 .meter { height:.7rem; background:var(--surface-2); position:relative; overflow:hidden; }
-.meter .fill { position:absolute; inset:0 auto 0 0; width:81.1%;
+.meter .fill { position:absolute; inset:0 auto 0 0; width:100.0%;
   background:var(--hot); }
 .budget .cap { display:flex; justify-content:space-between; gap:1rem;
   font-family:var(--mono); font-size:.75rem; color:var(--ink-2);
@@ -153,10 +153,8 @@ footer code { font-family:var(--mono); font-size:.9em; }
   <section class="budget">
     <span class="lbl">Scene cost against available balance</span>
     <div class="meter"><div class="fill"></div></div>
-    <div class="cap"><span>800 cr — this scene, tiered as written</span><span>81% of 986 cr</span></div>
-    <p>One scene consumes 81% of everything available. Generating the same 9 shots
-      entirely at draft costs 90 credits — which is why the
-      ladder starts cheap and promotes only survivors.</p>
+    <div class="cap"><span>800 cr — this scene, tiered as written</span><span>11.3× the 70.6 cr balance</span></div>
+    <p>This scene costs 11.3× the balance — it cannot be generated as written. The same 9 shots entirely at draft cost 90 credits, which still does not fit. The ladder starts cheap and promotes only survivors; at this balance the affordable unit is a handful of shots, not a scene.</p>
   </section>
 
   <section class="panel">
