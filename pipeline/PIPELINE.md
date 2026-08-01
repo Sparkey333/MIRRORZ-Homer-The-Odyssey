@@ -31,6 +31,8 @@ Every shot becomes one clip-generation unit. Pick duration by what's actually ha
 - **10s** — one continuous camera move (push-in, pan, handheld drift) covering one clear action, or a short exchange.
 - **20s** — reserved for a scene's master/establishing beat or a montage. **Every model we use caps at 15s** (verified against the live catalogue — see `docs/05-model-selection.md`), so a 20s beat is architected, not requested as one call: generate segment A, take its last frame, feed it back as the `start_image` of segment B, and cut on action between them. `break_script.py` does this splitting automatically and emits the chain wiring — a 20s shot becomes `S14_SH1A` + `S14_SH1B`, each 10s, with B's `chain_from` pointing at A. Segments are balanced deliberately (20s → 10+10, never 15+5) because two even halves cut together and a long take followed by a stub does not. Treat "one unbroken 20-second take" as a stitching problem, not a prompt problem.
 
+  > **Unproven as of 2026-08-01.** Passing segment A's *job ID* as segment B's `start_image` — the obvious reading of the above — **fails**: the API resolves the video job to an image whose URL is an `.mp4` and the generation errors out (see `assets/LEDGER.md`, Finding 1). A frame-extraction step is missing: A's last frame has to be rendered to a real image first. Until that is verified, `break_script.py`'s `chain_from` field describes the intent, not a working call, and any 20s beat is really two independent 10s generations held together by prompt text.
+
 ### Shot annotation syntax (parsed by `pipeline/tools/break_script.py`)
 
 ```

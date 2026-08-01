@@ -23,6 +23,9 @@ A serious attempt at an AI-generated epic retelling of the *Odyssey*, built to b
 | `script/00-outline.md` | *NOSTOS* treatment — logline, cast mapping, Books I–XXIV beat sheet |
 | `marketing/one-pager.md` | The pitch, with the honest numbers and the release ladder |
 | `script/01-sample-scene-polyphemus.md` | One scene taken all the way to annotated shots |
+| `script/02-trailer-60s.md` | The 60-second trailer, shot by shot and costed |
+| `docs/06-dual-render-mechanic.md` | **The dual render** — animation as the unreliable register |
+| `assets/LEDGER.md` | Every generation submitted, with job IDs, costs and findings |
 | `pipeline/PIPELINE.md` | Script → scenes → shots → clips, with the three-tier iteration ladder |
 | `pipeline/tools/break_script.py` | Parses annotated scenes into shot lists, costs and generation payloads |
 | `pipeline/tools/render_board.py` | Renders that breakdown as a self-contained HTML shot board |
@@ -58,6 +61,10 @@ Nolan's *The Odyssey* opened 17 July 2026 to $263.7M worldwide and 95% on Rotten
 
 The method, the tooling, the model economics, the adaptation-landscape research, the story bible and the pitch are done — the research verified against live sources in July 2026, the economics against the live API.
 
-Still open: **the first generated proof-of-concept clips.** Everything needed to generate them exists; what's left is spending credits, in the order set out in `marketing/one-pager.md`.
+**First clips generated 2026-08-01** — the Trap and the Trick of the Polyphemus scene, four shots, five calls, 35.12 credits. Job IDs, costs and findings are in `assets/LEDGER.md`. Two of those findings matter more than the footage: the documented segment-chaining method **does not work as written**, and `image_references` is being silently coerced to `image`, which puts the identity-lock claim in question.
 
-The constraint on that is now the balance rather than the method. It has fallen **1,334 → 986 → 70.6 in two days**, which puts even the all-draft Polyphemus scene (90 credits) out of reach and makes the affordable unit of work a handful of shots rather than a scene. The measured per-second rates are unchanged; re-check the balance with `balance` before planning any batch, and treat every percentage in these docs as of its stated date.
+The clips themselves have **not been viewed** — this session's egress policy denies the Higgsfield CDN, so they can only be reviewed from a browser logged into the account.
+
+The balance moves faster than anything else here — **1,334 → 986 → 70.6 → 236.06** across three days, the last of those a top-up. The measured per-second rates have not moved at all. Re-check the balance with `balance` before planning any batch, and treat every percentage in these docs as of its stated date rather than as current.
+
+Next: the 60-second trailer in `script/02-trailer-60s.md`, drafted end to end for 90 credits.
