@@ -25,6 +25,7 @@ A serious attempt at an AI-generated epic retelling of the *Odyssey*, built to b
 | `script/01-sample-scene-polyphemus.md` | One scene taken all the way to annotated shots |
 | `script/02-trailer-60s.md` | The 60-second trailer, shot by shot and costed |
 | `docs/06-dual-render-mechanic.md` | **The dual render** — animation as the unreliable register |
+| `docs/07-competitive-parity.md` | **Parity** — the 2026 film's 10 strengths and 10 criticisms, sourced, each answered |
 | `assets/LEDGER.md` | Every generation submitted, with job IDs, costs and findings |
 | `pipeline/PIPELINE.md` | Script → scenes → shots → clips, with the three-tier iteration ladder |
 | `pipeline/tools/break_script.py` | Parses annotated scenes into shot lists, costs and generation payloads |
