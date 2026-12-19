@@ -1,0 +1,417 @@
+[
+  {
+    "scene_id": "14",
+    "scene_slug": "EXT./INT. POLYPHEMUS RIG \u2014 NIGHT",
+    "shot_id": "1",
+    "shot_type": "WIDE / ESTABLISHING",
+    "duration_s": 20,
+    "tier": "draft",
+    "camera": "slow drone push-in",
+    "action": "A derelict deep-sea rig looms out of fog, one massive rust-streaked radar dome rotating on its crown like a single unblinking eye. CHARACTER_REF: ODY's launch idles below it, dwarfed by the structure.",
+    "character_refs": [
+      "ODY"
+    ],
+    "warnings": [],
+    "clip_id": "S14_SH1",
+    "model": "seedance_2_5",
+    "resolution": "480p",
+    "audio": true,
+    "aspect_ratio": "21:9",
+    "identity_role": "image_references",
+    "segment_count": 1,
+    "segments": [
+      {
+        "clip_id": "S14_SH1_v1",
+        "index": 0,
+        "duration_s": 20,
+        "chain_from": null,
+        "est_credits": 60.0
+      }
+    ],
+    "est_credits": 60.0,
+    "prompt": "A derelict deep-sea rig looms out of fog, one massive rust-streaked radar dome rotating on its crown like a single unblinking eye. Ody's launch idles below it, dwarfed by the structure. Camera: WIDE / ESTABLISHING, slow drone push-in.",
+    "generation_payload": {
+      "model": "seedance_2_5",
+      "prompt": "A derelict deep-sea rig looms out of fog, one massive rust-streaked radar dome rotating on its crown like a single unblinking eye. Ody's launch idles below it, dwarfed by the structure. Camera: WIDE / ESTABLISHING, slow drone push-in.",
+      "aspect_ratio": "21:9",
+      "resolution": "480p",
+      "generate_audio": true,
+      "mode": "omni_reference",
+      "bitrate_mode": "standard",
+      "_identity": {
+        "role": "image_references",
+        "refs": [
+          "ODY"
+        ],
+        "note": "Resolve each name to a locked media_id from the reference sheet, then pass as medias[{role, value}]."
+      }
+    }
+  },
+  {
+    "scene_id": "14",
+    "scene_slug": "EXT./INT. POLYPHEMUS RIG \u2014 NIGHT",
+    "shot_id": "2",
+    "shot_type": "MEDIUM",
+    "duration_s": 5,
+    "tier": "draft",
+    "camera": "handheld",
+    "action": "CHARACTER_REF: ODY signals his crew to cut engines. Nobody speaks. Water slaps the hull.",
+    "character_refs": [
+      "ODY"
+    ],
+    "warnings": [],
+    "clip_id": "S14_SH2",
+    "model": "seedance_2_5",
+    "resolution": "480p",
+    "audio": true,
+    "aspect_ratio": "21:9",
+    "identity_role": "image_references",
+    "segment_count": 1,
+    "segments": [
+      {
+        "clip_id": "S14_SH2_v1",
+        "index": 0,
+        "duration_s": 5,
+        "chain_from": null,
+        "est_credits": 15.0
+      }
+    ],
+    "est_credits": 15.0,
+    "prompt": "Ody signals his crew to cut engines. Nobody speaks. Water slaps the hull. Camera: MEDIUM, handheld.",
+    "generation_payload": {
+      "model": "seedance_2_5",
+      "prompt": "Ody signals his crew to cut engines. Nobody speaks. Water slaps the hull. Camera: MEDIUM, handheld.",
+      "aspect_ratio": "21:9",
+      "resolution": "480p",
+      "generate_audio": true,
+      "mode": "omni_reference",
+      "bitrate_mode": "standard",
+      "_identity": {
+        "role": "image_references",
+        "refs": [
+          "ODY"
+        ],
+        "note": "Resolve each name to a locked media_id from the reference sheet, then pass as medias[{role, value}]."
+      }
+    }
+  },
+  {
+    "scene_id": "14",
+    "scene_slug": "EXT./INT. POLYPHEMUS RIG \u2014 NIGHT",
+    "shot_id": "3",
+    "shot_type": "CLOSE",
+    "duration_s": 5,
+    "tier": "draft",
+    "camera": "static",
+    "action": "The radar dome's single lens irises open with a mechanical shriek, swiveling toward the sound.",
+    "character_refs": [],
+    "warnings": [],
+    "clip_id": "S14_SH3",
+    "model": "seedance_2_5",
+    "resolution": "480p",
+    "audio": true,
+    "aspect_ratio": "21:9",
+    "identity_role": "image_references",
+    "segment_count": 1,
+    "segments": [
+      {
+        "clip_id": "S14_SH3_v1",
+        "index": 0,
+        "duration_s": 5,
+        "chain_from": null,
+        "est_credits": 15.0
+      }
+    ],
+    "est_credits": 15.0,
+    "prompt": "The radar dome's single lens irises open with a mechanical shriek, swiveling toward the sound. Camera: CLOSE, static.",
+    "generation_payload": {
+      "model": "seedance_2_5",
+      "prompt": "The radar dome's single lens irises open with a mechanical shriek, swiveling toward the sound. Camera: CLOSE, static.",
+      "aspect_ratio": "21:9",
+      "resolution": "480p",
+      "generate_audio": true,
+      "mode": "omni_reference",
+      "bitrate_mode": "standard"
+    }
+  },
+  {
+    "scene_id": "14",
+    "scene_slug": "EXT./INT. POLYPHEMUS RIG \u2014 NIGHT",
+    "shot_id": "4",
+    "shot_type": "INSERT",
+    "duration_s": 5,
+    "tier": "draft",
+    "camera": "static, tight on hands",
+    "action": "CHARACTER_REF: ODY's hand closes over the launch's transponder unit and rips the feed out of it. The status light dies. On the rig's distant threat display, the contact that was resolving into a vessel name blanks to UNIDENTIFIED.",
+    "character_refs": [
+      "ODY"
+    ],
+    "warnings": [],
+    "clip_id": "S14_SH4",
+    "model": "seedance_2_5",
+    "resolution": "480p",
+    "audio": true,
+    "aspect_ratio": "21:9",
+    "identity_role": "image_references",
+    "segment_count": 1,
+    "segments": [
+      {
+        "clip_id": "S14_SH4_v1",
+        "index": 0,
+        "duration_s": 5,
+        "chain_from": null,
+        "est_credits": 15.0
+      }
+    ],
+    "est_credits": 15.0,
+    "prompt": "Ody's hand closes over the launch's transponder unit and rips the feed out of it. The status light dies. On the rig's distant threat display, the contact that was resolving into a vessel name blanks to UNIDENTIFIED. Camera: INSERT, static, tight on hands.",
+    "generation_payload": {
+      "model": "seedance_2_5",
+      "prompt": "Ody's hand closes over the launch's transponder unit and rips the feed out of it. The status light dies. On the rig's distant threat display, the contact that was resolving into a vessel name blanks to UNIDENTIFIED. Camera: INSERT, static, tight on hands.",
+      "aspect_ratio": "21:9",
+      "resolution": "480p",
+      "generate_audio": true,
+      "mode": "omni_reference",
+      "bitrate_mode": "standard",
+      "_identity": {
+        "role": "image_references",
+        "refs": [
+          "ODY"
+        ],
+        "note": "Resolve each name to a locked media_id from the reference sheet, then pass as medias[{role, value}]."
+      }
+    }
+  },
+  {
+    "scene_id": "14",
+    "scene_slug": "EXT./INT. POLYPHEMUS RIG \u2014 NIGHT",
+    "shot_id": "5",
+    "shot_type": "WIDE",
+    "duration_s": 15,
+    "tier": "refine",
+    "camera": "whip pan then hold",
+    "action": "Floodlights slam on in sequence around the rig's perimeter, blinding white, as automated turret housings unfold from the hull like a body waking up.",
+    "character_refs": [],
+    "warnings": [
+      "tier 'refine' is a July-2026 name and no longer exists; read as 'finish_1080'. The old tier ran a different model, so the cost in this row is NOT what the script was budgeted at. Re-tier the script."
+    ],
+    "clip_id": "S14_SH5",
+    "model": "seedance_2_5",
+    "resolution": "1080p",
+    "audio": true,
+    "aspect_ratio": "21:9",
+    "identity_role": "image_references",
+    "segment_count": 1,
+    "segments": [
+      {
+        "clip_id": "S14_SH5_v1",
+        "index": 0,
+        "duration_s": 15,
+        "chain_from": null,
+        "est_credits": 240.0
+      }
+    ],
+    "est_credits": 240.0,
+    "prompt": "Floodlights slam on in sequence around the rig's perimeter, blinding white, as automated turret housings unfold from the hull like a body waking up. Camera: WIDE, whip pan then hold.",
+    "generation_payload": {
+      "model": "seedance_2_5",
+      "prompt": "Floodlights slam on in sequence around the rig's perimeter, blinding white, as automated turret housings unfold from the hull like a body waking up. Camera: WIDE, whip pan then hold.",
+      "aspect_ratio": "21:9",
+      "resolution": "1080p",
+      "generate_audio": true,
+      "mode": "omni_reference",
+      "bitrate_mode": "standard"
+    }
+  },
+  {
+    "scene_id": "14",
+    "scene_slug": "EXT./INT. POLYPHEMUS RIG \u2014 NIGHT",
+    "shot_id": "6",
+    "shot_type": "CLOSE",
+    "duration_s": 10,
+    "tier": "refine",
+    "camera": "handheld, chaotic",
+    "action": "CHARACTER_REF: ODY's crew scrambles for the launch under strobing light and turret fire; two crew members go down before the rest clear the blast doors into the rig's dark understructure.",
+    "character_refs": [
+      "ODY"
+    ],
+    "warnings": [
+      "tier 'refine' is a July-2026 name and no longer exists; read as 'finish_1080'. The old tier ran a different model, so the cost in this row is NOT what the script was budgeted at. Re-tier the script."
+    ],
+    "clip_id": "S14_SH6",
+    "model": "seedance_2_5",
+    "resolution": "1080p",
+    "audio": true,
+    "aspect_ratio": "21:9",
+    "identity_role": "image_references",
+    "segment_count": 1,
+    "segments": [
+      {
+        "clip_id": "S14_SH6_v1",
+        "index": 0,
+        "duration_s": 10,
+        "chain_from": null,
+        "est_credits": 160.0
+      }
+    ],
+    "est_credits": 160.0,
+    "prompt": "Ody's crew scrambles for the launch under strobing light and turret fire; two crew members go down before the rest clear the blast doors into the rig's dark understructure. Camera: CLOSE, handheld, chaotic.",
+    "generation_payload": {
+      "model": "seedance_2_5",
+      "prompt": "Ody's crew scrambles for the launch under strobing light and turret fire; two crew members go down before the rest clear the blast doors into the rig's dark understructure. Camera: CLOSE, handheld, chaotic.",
+      "aspect_ratio": "21:9",
+      "resolution": "1080p",
+      "generate_audio": true,
+      "mode": "omni_reference",
+      "bitrate_mode": "standard",
+      "_identity": {
+        "role": "image_references",
+        "refs": [
+          "ODY"
+        ],
+        "note": "Resolve each name to a locked media_id from the reference sheet, then pass as medias[{role, value}]."
+      }
+    }
+  },
+  {
+    "scene_id": "14",
+    "scene_slug": "EXT./INT. POLYPHEMUS RIG \u2014 NIGHT",
+    "shot_id": "7",
+    "shot_type": "MEDIUM",
+    "duration_s": 10,
+    "tier": "final",
+    "camera": "steady, low angle",
+    "action": "Inside, in the dark, CHARACTER_REF: ODY finds the rig's exposed cooling core \u2014 the one unshielded point beneath that single sensor eye \u2014 and jams a charge into it by hand while the whole structure groans awake around him.",
+    "character_refs": [
+      "ODY"
+    ],
+    "warnings": [
+      "tier 'final' is a July-2026 name and no longer exists; read as 'finish_4k'. The old tier ran a different model, so the cost in this row is NOT what the script was budgeted at. Re-tier the script."
+    ],
+    "clip_id": "S14_SH7",
+    "model": "seedance_2_5",
+    "resolution": "4k",
+    "audio": true,
+    "aspect_ratio": "21:9",
+    "identity_role": "image_references",
+    "segment_count": 1,
+    "segments": [
+      {
+        "clip_id": "S14_SH7_v1",
+        "index": 0,
+        "duration_s": 10,
+        "chain_from": null,
+        "est_credits": 280.0
+      }
+    ],
+    "est_credits": 280.0,
+    "prompt": "Inside, in the dark, Ody finds the rig's exposed cooling core \u2014 the one unshielded point beneath that single sensor eye \u2014 and jams a charge into it by hand while the whole structure groans awake around him. Camera: MEDIUM, steady, low angle.",
+    "generation_payload": {
+      "model": "seedance_2_5",
+      "prompt": "Inside, in the dark, Ody finds the rig's exposed cooling core \u2014 the one unshielded point beneath that single sensor eye \u2014 and jams a charge into it by hand while the whole structure groans awake around him. Camera: MEDIUM, steady, low angle.",
+      "aspect_ratio": "21:9",
+      "resolution": "4k",
+      "generate_audio": true,
+      "mode": "omni_reference",
+      "bitrate_mode": "standard",
+      "_identity": {
+        "role": "image_references",
+        "refs": [
+          "ODY"
+        ],
+        "note": "Resolve each name to a locked media_id from the reference sheet, then pass as medias[{role, value}]."
+      }
+    }
+  },
+  {
+    "scene_id": "14",
+    "scene_slug": "EXT./INT. POLYPHEMUS RIG \u2014 NIGHT",
+    "shot_id": "8",
+    "shot_type": "WIDE",
+    "duration_s": 10,
+    "tier": "final",
+    "camera": "slow motion on detonation, then hard cut to black",
+    "action": "The sensor dome blows outward in a single violent flash; every floodlight on the rig dies at once, and the ocean goes fully dark and silent.",
+    "character_refs": [],
+    "warnings": [
+      "tier 'final' is a July-2026 name and no longer exists; read as 'finish_4k'. The old tier ran a different model, so the cost in this row is NOT what the script was budgeted at. Re-tier the script."
+    ],
+    "clip_id": "S14_SH8",
+    "model": "seedance_2_5",
+    "resolution": "4k",
+    "audio": true,
+    "aspect_ratio": "21:9",
+    "identity_role": "image_references",
+    "segment_count": 1,
+    "segments": [
+      {
+        "clip_id": "S14_SH8_v1",
+        "index": 0,
+        "duration_s": 10,
+        "chain_from": null,
+        "est_credits": 280.0
+      }
+    ],
+    "est_credits": 280.0,
+    "prompt": "The sensor dome blows outward in a single violent flash; every floodlight on the rig dies at once, and the ocean goes fully dark and silent. Camera: WIDE, slow motion on detonation, then hard cut to black.",
+    "generation_payload": {
+      "model": "seedance_2_5",
+      "prompt": "The sensor dome blows outward in a single violent flash; every floodlight on the rig dies at once, and the ocean goes fully dark and silent. Camera: WIDE, slow motion on detonation, then hard cut to black.",
+      "aspect_ratio": "21:9",
+      "resolution": "4k",
+      "generate_audio": true,
+      "mode": "omni_reference",
+      "bitrate_mode": "standard"
+    }
+  },
+  {
+    "scene_id": "14",
+    "scene_slug": "EXT./INT. POLYPHEMUS RIG \u2014 NIGHT",
+    "shot_id": "9",
+    "shot_type": "MEDIUM",
+    "duration_s": 10,
+    "tier": "final_budget",
+    "camera": "slow push, handheld",
+    "action": "Half a mile out and safe, CHARACTER_REF: ODY takes the handset and puts his real callsign on the open channel \u2014 deliberately, unhurried, so the dying rig's recorders will have it. His second-in-command stares at him. The channel hisses. Somewhere on the far end of it, someone writes the name down.",
+    "character_refs": [
+      "ODY"
+    ],
+    "warnings": [
+      "tier 'final_budget' is a July-2026 name and no longer exists; read as 'finish_4k'. The old tier ran a different model, so the cost in this row is NOT what the script was budgeted at. Re-tier the script."
+    ],
+    "clip_id": "S14_SH9",
+    "model": "seedance_2_5",
+    "resolution": "4k",
+    "audio": true,
+    "aspect_ratio": "21:9",
+    "identity_role": "image_references",
+    "segment_count": 1,
+    "segments": [
+      {
+        "clip_id": "S14_SH9_v1",
+        "index": 0,
+        "duration_s": 10,
+        "chain_from": null,
+        "est_credits": 280.0
+      }
+    ],
+    "est_credits": 280.0,
+    "prompt": "Half a mile out and safe, Ody takes the handset and puts his real callsign on the open channel \u2014 deliberately, unhurried, so the dying rig's recorders will have it. His second-in-command stares at him. The channel hisses. Somewhere on the far end of it, someone writes the name down. Camera: MEDIUM, slow push, handheld.",
+    "generation_payload": {
+      "model": "seedance_2_5",
+      "prompt": "Half a mile out and safe, Ody takes the handset and puts his real callsign on the open channel \u2014 deliberately, unhurried, so the dying rig's recorders will have it. His second-in-command stares at him. The channel hisses. Somewhere on the far end of it, someone writes the name down. Camera: MEDIUM, slow push, handheld.",
+      "aspect_ratio": "21:9",
+      "resolution": "4k",
+      "generate_audio": true,
+      "mode": "omni_reference",
+      "bitrate_mode": "standard",
+      "_identity": {
+        "role": "image_references",
+        "refs": [
+          "ODY"
+        ],
+        "note": "Resolve each name to a locked media_id from the reference sheet, then pass as medias[{role, value}]."
+      }
+    }
+  }
+]

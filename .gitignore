@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Generated media — clips and stills live in Higgsfield, not in git
+assets/generated/
+*.mp4
+*.mov
+*.png
+*.jpg
+*.jpeg
+
+# OS
+.DS_Store
