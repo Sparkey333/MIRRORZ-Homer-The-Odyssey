@@ -7,7 +7,7 @@ Per pipeline/PIPELINE.md. Input syntax:
 
     ## SCENE <id> — <SLUGLINE>
 
-    [SHOT <n> | <TYPE> | <duration>s | <tier: draft|refine|final> | <camera>]
+    [SHOT <n> | <TYPE> | <duration>s | <tier: draft|finish_1080|finish_4k> | <camera>]
     Action / prompt-seed text. Can span multiple lines.
     Mention CHARACTER_REF: NAME where a locked reference image should attach.
 
@@ -47,9 +47,21 @@ SCENE_RE = re.compile(
 
 SHOT_RE = re.compile(
     r"^\[SHOT\s+(?P<num>\S+)\s*\|\s*(?P<type>[^|]+)\|\s*(?P<duration>\d+)s\s*\|\s*"
-    r"(?P<tier>draft|refine|final_budget|final)\s*(?:\|\s*(?P<camera>[^\]]+))?\]\s*$",
+    r"(?P<tier>finish_1080|finish_4k|final_budget|draft|refine|final)"
+    r"\s*(?:\|\s*(?P<camera>[^\]]+))?\]\s*$",
     re.I,
 )
+
+# Tier names changed when the registry was rebuilt for the December catalogue
+# (see models.py). Scripts written against the July names still parse: they are
+# mapped here and a warning is recorded on the shot, so nothing silently
+# re-tiers without saying so.
+LEGACY_TIER_ALIASES = {
+    "refine": "finish_1080",
+    "final": "finish_4k",
+    "final_budget": "finish_4k",
+}
+
 
 # `CHARACTER_REF: ODY` -- marks where a locked reference still gets attached.
 CHARACTER_REF_RE = re.compile(r"CHARACTER_REF:\s*(?P<name>[A-Z][A-Z0-9_]*)")
@@ -67,7 +79,7 @@ class Segment:
     clip_id: str
     index: int
     duration_s: int
-    chain_from: str | None  # previous segment, whose last frame seeds this one
+    chain_from: str | None  # previous segment, extended via `video_extension`
     est_credits: float
 
 
@@ -84,8 +96,13 @@ class Shot:
     character_refs: list[str] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
 
+    @property
+    def resolved_tier(self) -> str:
+        """The current tier name, mapping a July-era name onto its successor."""
+        return LEGACY_TIER_ALIASES.get(self.tier.strip().lower(), self.tier)
+
     def tier_config(self) -> Tier:
-        return tier_for(self.tier)
+        return tier_for(self.resolved_tier)
 
     @property
     def base_clip_id(self) -> str:
@@ -142,14 +159,10 @@ class Shot:
             else "16:9",
         }
 
-        # Kling exposes quality as `mode`/`sound`; the others use
-        # `resolution`/`generate_audio`.
-        if model.model_id == "kling3_0":
-            params["mode"] = cfg.resolution
-            params["sound"] = "on" if cfg.audio else "off"
-        else:
-            params["resolution"] = cfg.resolution
-            params["generate_audio"] = cfg.audio
+        # Every model in the December registry takes resolution/generate_audio.
+        # The old kling3_0 `mode`/`sound` special case went with the model.
+        params["resolution"] = cfg.resolution
+        params["generate_audio"] = cfg.audio
 
         params.update(model.extra_params)
 
@@ -167,6 +180,15 @@ def _collect_warnings(shot: Shot) -> list[str]:
     cfg = shot.tier_config()
     model = cfg.model
     warnings: list[str] = []
+
+    written = shot.tier.strip().lower()
+    if written in LEGACY_TIER_ALIASES:
+        warnings.append(
+            f"tier {written!r} is a July-2026 name and no longer exists; "
+            f"read as {shot.resolved_tier!r}. The old tier ran a different model, "
+            "so the cost in this row is NOT what the script was budgeted at. "
+            "Re-tier the script."
+        )
 
     if not model.supports_duration(shot.duration_s):
         segs = plan_segments(shot.duration_s, cfg)

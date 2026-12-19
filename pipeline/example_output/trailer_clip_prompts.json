@@ -13,9 +13,9 @@
     ],
     "warnings": [],
     "clip_id": "S90_SH1",
-    "model": "seedance_2_0_mini",
+    "model": "seedance_2_5",
     "resolution": "480p",
-    "audio": false,
+    "audio": true,
     "aspect_ratio": "21:9",
     "identity_role": "image_references",
     "segment_count": 1,
@@ -25,18 +25,18 @@
         "index": 0,
         "duration_s": 5,
         "chain_from": null,
-        "est_credits": 5.0
+        "est_credits": 15.0
       }
     ],
-    "est_credits": 5.0,
+    "est_credits": 15.0,
     "prompt": "A converted hospital-ship conference room in hard daylight. Rows of recording equipment, a stenographer's station, water bottles, a plastic chair. Institutional, underfunded, painfully ordinary. A man sits alone facing a panel we only see the backs of. Ody Camera: WIDE, static, locked off.",
     "generation_payload": {
-      "model": "seedance_2_0_mini",
+      "model": "seedance_2_5",
       "prompt": "A converted hospital-ship conference room in hard daylight. Rows of recording equipment, a stenographer's station, water bottles, a plastic chair. Institutional, underfunded, painfully ordinary. A man sits alone facing a panel we only see the backs of. Ody Camera: WIDE, static, locked off.",
       "aspect_ratio": "21:9",
       "resolution": "480p",
-      "generate_audio": false,
-      "genre": "auto",
+      "generate_audio": true,
+      "mode": "omni_reference",
       "bitrate_mode": "standard",
       "_identity": {
         "role": "image_references",
@@ -61,9 +61,9 @@
     ],
     "warnings": [],
     "clip_id": "S90_SH2",
-    "model": "seedance_2_0_mini",
+    "model": "seedance_2_5",
     "resolution": "480p",
-    "audio": false,
+    "audio": true,
     "aspect_ratio": "21:9",
     "identity_role": "image_references",
     "segment_count": 1,
@@ -73,18 +73,18 @@
         "index": 0,
         "duration_s": 5,
         "chain_from": null,
-        "est_credits": 5.0
+        "est_credits": 15.0
       }
     ],
-    "est_credits": 5.0,
+    "est_credits": 15.0,
     "prompt": "Ody, cleaned up, hair still wet, in borrowed clothes a size too big. He looks worse cleaned up than he did wrecked. He is being asked something and has not answered yet. Camera: CLOSE, slow push.",
     "generation_payload": {
-      "model": "seedance_2_0_mini",
+      "model": "seedance_2_5",
       "prompt": "Ody, cleaned up, hair still wet, in borrowed clothes a size too big. He looks worse cleaned up than he did wrecked. He is being asked something and has not answered yet. Camera: CLOSE, slow push.",
       "aspect_ratio": "21:9",
       "resolution": "480p",
-      "generate_audio": false,
-      "genre": "auto",
+      "generate_audio": true,
+      "mode": "omni_reference",
       "bitrate_mode": "standard",
       "_identity": {
         "role": "image_references",
@@ -107,9 +107,9 @@
     "character_refs": [],
     "warnings": [],
     "clip_id": "S90_SH3",
-    "model": "seedance_2_0_mini",
+    "model": "seedance_2_5",
     "resolution": "480p",
-    "audio": false,
+    "audio": true,
     "aspect_ratio": "21:9",
     "identity_role": "image_references",
     "segment_count": 1,
@@ -119,18 +119,18 @@
         "index": 0,
         "duration_s": 5,
         "chain_from": null,
-        "est_credits": 5.0
+        "est_credits": 15.0
       }
     ],
-    "est_credits": 5.0,
+    "est_credits": 15.0,
     "prompt": "A transcript screen. A cursor blinks in an empty answer field beneath a typed question. Then characters begin appearing, one at a time, as someone off-screen types what he is starting to say. Camera: INSERT, static, tight on screen.",
     "generation_payload": {
-      "model": "seedance_2_0_mini",
+      "model": "seedance_2_5",
       "prompt": "A transcript screen. A cursor blinks in an empty answer field beneath a typed question. Then characters begin appearing, one at a time, as someone off-screen types what he is starting to say. Camera: INSERT, static, tight on screen.",
       "aspect_ratio": "21:9",
       "resolution": "480p",
-      "generate_audio": false,
-      "genre": "auto",
+      "generate_audio": true,
+      "mode": "omni_reference",
       "bitrate_mode": "standard"
     }
   },
@@ -146,9 +146,9 @@
     "character_refs": [],
     "warnings": [],
     "clip_id": "S91_SH4",
-    "model": "seedance_2_0_mini",
+    "model": "seedance_2_5",
     "resolution": "480p",
-    "audio": false,
+    "audio": true,
     "aspect_ratio": "21:9",
     "identity_role": "image_references",
     "segment_count": 1,
@@ -158,18 +158,18 @@
         "index": 0,
         "duration_s": 5,
         "chain_from": null,
-        "est_credits": 5.0
+        "est_credits": 15.0
       }
     ],
-    "est_credits": 5.0,
+    "est_credits": 15.0,
     "prompt": "A derelict deep-sea rig looms out of heavy fog at night, one massive rust-streaked radar dome rotating on its crown like a single unblinking eye. Camera: WIDE / ESTABLISHING, slow drone push-in.",
     "generation_payload": {
-      "model": "seedance_2_0_mini",
+      "model": "seedance_2_5",
       "prompt": "A derelict deep-sea rig looms out of heavy fog at night, one massive rust-streaked radar dome rotating on its crown like a single unblinking eye. Camera: WIDE / ESTABLISHING, slow drone push-in.",
       "aspect_ratio": "21:9",
       "resolution": "480p",
-      "generate_audio": false,
-      "genre": "auto",
+      "generate_audio": true,
+      "mode": "omni_reference",
       "bitrate_mode": "standard"
     }
   },
@@ -187,9 +187,9 @@
     ],
     "warnings": [],
     "clip_id": "S91_SH5",
-    "model": "seedance_2_0_mini",
+    "model": "seedance_2_5",
     "resolution": "480p",
-    "audio": false,
+    "audio": true,
     "aspect_ratio": "21:9",
     "identity_role": "image_references",
     "segment_count": 1,
@@ -199,18 +199,18 @@
         "index": 0,
         "duration_s": 5,
         "chain_from": null,
-        "est_credits": 5.0
+        "est_credits": 15.0
       }
     ],
-    "est_credits": 5.0,
+    "est_credits": 15.0,
     "prompt": "Ody's scarred hands close over the launch's transponder unit and rip the feed out of it. The status light dies. On the rig's distant threat display, a contact resolving into a vessel name blanks to UNIDENTIFIED. Camera: INSERT, static, tight on hands.",
     "generation_payload": {
-      "model": "seedance_2_0_mini",
+      "model": "seedance_2_5",
       "prompt": "Ody's scarred hands close over the launch's transponder unit and rip the feed out of it. The status light dies. On the rig's distant threat display, a contact resolving into a vessel name blanks to UNIDENTIFIED. Camera: INSERT, static, tight on hands.",
       "aspect_ratio": "21:9",
       "resolution": "480p",
-      "generate_audio": false,
-      "genre": "auto",
+      "generate_audio": true,
+      "mode": "omni_reference",
       "bitrate_mode": "standard",
       "_identity": {
         "role": "image_references",
@@ -233,9 +233,9 @@
     "character_refs": [],
     "warnings": [],
     "clip_id": "S91_SH6",
-    "model": "seedance_2_0_mini",
+    "model": "seedance_2_5",
     "resolution": "480p",
-    "audio": false,
+    "audio": true,
     "aspect_ratio": "21:9",
     "identity_role": "image_references",
     "segment_count": 1,
@@ -245,18 +245,18 @@
         "index": 0,
         "duration_s": 5,
         "chain_from": null,
-        "est_credits": 5.0
+        "est_credits": 15.0
       }
     ],
-    "est_credits": 5.0,
+    "est_credits": 15.0,
     "prompt": "The radar dome's single armored lens irises open with a mechanical shriek and swivels toward the sound. Camera: CLOSE, static.",
     "generation_payload": {
-      "model": "seedance_2_0_mini",
+      "model": "seedance_2_5",
       "prompt": "The radar dome's single armored lens irises open with a mechanical shriek and swivels toward the sound. Camera: CLOSE, static.",
       "aspect_ratio": "21:9",
       "resolution": "480p",
-      "generate_audio": false,
-      "genre": "auto",
+      "generate_audio": true,
+      "mode": "omni_reference",
       "bitrate_mode": "standard"
     }
   },
@@ -272,9 +272,9 @@
     "character_refs": [],
     "warnings": [],
     "clip_id": "S91_SH7",
-    "model": "seedance_2_0_mini",
+    "model": "seedance_2_5",
     "resolution": "480p",
-    "audio": false,
+    "audio": true,
     "aspect_ratio": "21:9",
     "identity_role": "image_references",
     "segment_count": 1,
@@ -284,18 +284,18 @@
         "index": 0,
         "duration_s": 5,
         "chain_from": null,
-        "est_credits": 5.0
+        "est_credits": 15.0
       }
     ],
-    "est_credits": 5.0,
+    "est_credits": 15.0,
     "prompt": "Floodlights slam on in sequence around the rig's perimeter, blinding white, as automated turret housings unfold from the hull like a body waking up. Camera: WIDE, whip pan then hold.",
     "generation_payload": {
-      "model": "seedance_2_0_mini",
+      "model": "seedance_2_5",
       "prompt": "Floodlights slam on in sequence around the rig's perimeter, blinding white, as automated turret housings unfold from the hull like a body waking up. Camera: WIDE, whip pan then hold.",
       "aspect_ratio": "21:9",
       "resolution": "480p",
-      "generate_audio": false,
-      "genre": "auto",
+      "generate_audio": true,
+      "mode": "omni_reference",
       "bitrate_mode": "standard"
     }
   },
@@ -313,9 +313,9 @@
     ],
     "warnings": [],
     "clip_id": "S91_SH8",
-    "model": "seedance_2_0_mini",
+    "model": "seedance_2_5",
     "resolution": "480p",
-    "audio": false,
+    "audio": true,
     "aspect_ratio": "21:9",
     "identity_role": "image_references",
     "segment_count": 1,
@@ -325,18 +325,18 @@
         "index": 0,
         "duration_s": 5,
         "chain_from": null,
-        "est_credits": 5.0
+        "est_credits": 15.0
       }
     ],
-    "est_credits": 5.0,
+    "est_credits": 15.0,
     "prompt": "Ody's crew scrambles under strobing light and turret fire; two go down before the rest clear the blast doors. Camera: MEDIUM, handheld, chaotic.",
     "generation_payload": {
-      "model": "seedance_2_0_mini",
+      "model": "seedance_2_5",
       "prompt": "Ody's crew scrambles under strobing light and turret fire; two go down before the rest clear the blast doors. Camera: MEDIUM, handheld, chaotic.",
       "aspect_ratio": "21:9",
       "resolution": "480p",
-      "generate_audio": false,
-      "genre": "auto",
+      "generate_audio": true,
+      "mode": "omni_reference",
       "bitrate_mode": "standard",
       "_identity": {
         "role": "image_references",
@@ -359,9 +359,9 @@
     "character_refs": [],
     "warnings": [],
     "clip_id": "S91_SH9",
-    "model": "seedance_2_0_mini",
+    "model": "seedance_2_5",
     "resolution": "480p",
-    "audio": false,
+    "audio": true,
     "aspect_ratio": "21:9",
     "identity_role": "image_references",
     "segment_count": 1,
@@ -371,18 +371,18 @@
         "index": 0,
         "duration_s": 10,
         "chain_from": null,
-        "est_credits": 10.0
+        "est_credits": 30.0
       }
     ],
-    "est_credits": 10.0,
+    "est_credits": 30.0,
     "prompt": "The sensor dome blows outward in a single violent flash; every floodlight on the rig dies at once and the ocean goes fully dark. **Slow motion \u2014 per the bible, this is a beat he has replayed in his own head, and the audience is being told so.** Camera: WIDE, slow motion on detonation, then hard cut to black.",
     "generation_payload": {
-      "model": "seedance_2_0_mini",
+      "model": "seedance_2_5",
       "prompt": "The sensor dome blows outward in a single violent flash; every floodlight on the rig dies at once and the ocean goes fully dark. **Slow motion \u2014 per the bible, this is a beat he has replayed in his own head, and the audience is being told so.** Camera: WIDE, slow motion on detonation, then hard cut to black.",
       "aspect_ratio": "21:9",
       "resolution": "480p",
-      "generate_audio": false,
-      "genre": "auto",
+      "generate_audio": true,
+      "mode": "omni_reference",
       "bitrate_mode": "standard"
     }
   },
@@ -398,9 +398,9 @@
     "character_refs": [],
     "warnings": [],
     "clip_id": "S91_SH10",
-    "model": "seedance_2_0_mini",
+    "model": "seedance_2_5",
     "resolution": "480p",
-    "audio": false,
+    "audio": true,
     "aspect_ratio": "21:9",
     "identity_role": "image_references",
     "segment_count": 1,
@@ -410,18 +410,18 @@
         "index": 0,
         "duration_s": 5,
         "chain_from": null,
-        "est_credits": 5.0
+        "est_credits": 15.0
       }
     ],
-    "est_credits": 5.0,
+    "est_credits": 15.0,
     "prompt": "The strait. A crewman's hand vanishes upward out of frame in one motion. Water, dark, close. We never see what took him and we never see the whole strait. **No wide shot of Scylla exists anywhere in this film.** Camera: CLOSE, handheld, single POV, no wide coverage exists.",
     "generation_payload": {
-      "model": "seedance_2_0_mini",
+      "model": "seedance_2_5",
       "prompt": "The strait. A crewman's hand vanishes upward out of frame in one motion. Water, dark, close. We never see what took him and we never see the whole strait. **No wide shot of Scylla exists anywhere in this film.** Camera: CLOSE, handheld, single POV, no wide coverage exists.",
       "aspect_ratio": "21:9",
       "resolution": "480p",
-      "generate_audio": false,
-      "genre": "auto",
+      "generate_audio": true,
+      "mode": "omni_reference",
       "bitrate_mode": "standard"
     }
   },
@@ -437,9 +437,9 @@
     "character_refs": [],
     "warnings": [],
     "clip_id": "S91_SH11",
-    "model": "seedance_2_0_mini",
+    "model": "seedance_2_5",
     "resolution": "480p",
-    "audio": false,
+    "audio": true,
     "aspect_ratio": "21:9",
     "identity_role": "image_references",
     "segment_count": 1,
@@ -449,18 +449,18 @@
         "index": 0,
         "duration_s": 5,
         "chain_from": null,
-        "est_credits": 5.0
+        "est_credits": 15.0
       }
     ],
-    "est_credits": 5.0,
+    "est_credits": 15.0,
     "prompt": "A lab interior on an island, too clean for this world. On a monitor, something biological is doing something it should not be doing. Dr. Kirke Asteriou watches it, unbothered. Camera: MEDIUM, slow drift.",
     "generation_payload": {
-      "model": "seedance_2_0_mini",
+      "model": "seedance_2_5",
       "prompt": "A lab interior on an island, too clean for this world. On a monitor, something biological is doing something it should not be doing. Dr. Kirke Asteriou watches it, unbothered. Camera: MEDIUM, slow drift.",
       "aspect_ratio": "21:9",
       "resolution": "480p",
-      "generate_audio": false,
-      "genre": "auto",
+      "generate_audio": true,
+      "mode": "omni_reference",
       "bitrate_mode": "standard"
     }
   },
@@ -476,9 +476,9 @@
     "character_refs": [],
     "warnings": [],
     "clip_id": "S91_SH12",
-    "model": "seedance_2_0_mini",
+    "model": "seedance_2_5",
     "resolution": "480p",
-    "audio": false,
+    "audio": true,
     "aspect_ratio": "21:9",
     "identity_role": "image_references",
     "segment_count": 1,
@@ -488,18 +488,18 @@
         "index": 0,
         "duration_s": 5,
         "chain_from": null,
-        "est_credits": 5.0
+        "est_credits": 15.0
       }
     ],
-    "est_credits": 5.0,
+    "est_credits": 15.0,
     "prompt": "A poached marine preserve at dawn, water flat and wrong-coloured, hulls dead in it. The stillness after the crew has doomed itself. Camera: WIDE, static, held long.",
     "generation_payload": {
-      "model": "seedance_2_0_mini",
+      "model": "seedance_2_5",
       "prompt": "A poached marine preserve at dawn, water flat and wrong-coloured, hulls dead in it. The stillness after the crew has doomed itself. Camera: WIDE, static, held long.",
       "aspect_ratio": "21:9",
       "resolution": "480p",
-      "generate_audio": false,
-      "genre": "auto",
+      "generate_audio": true,
+      "mode": "omni_reference",
       "bitrate_mode": "standard"
     }
   },
@@ -515,9 +515,9 @@
     "character_refs": [],
     "warnings": [],
     "clip_id": "S92_SH13",
-    "model": "seedance_2_0_mini",
+    "model": "seedance_2_5",
     "resolution": "480p",
-    "audio": false,
+    "audio": true,
     "aspect_ratio": "21:9",
     "identity_role": "image_references",
     "segment_count": 1,
@@ -527,18 +527,18 @@
         "index": 0,
         "duration_s": 5,
         "chain_from": null,
-        "est_credits": 5.0
+        "est_credits": 15.0
       }
     ],
-    "est_credits": 5.0,
+    "est_credits": 15.0,
     "prompt": "Leo Vassiliou's terminal. Archived vessel telemetry resolves into a track \u2014 a route, with timestamps. It is the wrong route. Camera: INSERT, static, tight on screen.",
     "generation_payload": {
-      "model": "seedance_2_0_mini",
+      "model": "seedance_2_5",
       "prompt": "Leo Vassiliou's terminal. Archived vessel telemetry resolves into a track \u2014 a route, with timestamps. It is the wrong route. Camera: INSERT, static, tight on screen.",
       "aspect_ratio": "21:9",
       "resolution": "480p",
-      "generate_audio": false,
-      "genre": "auto",
+      "generate_audio": true,
+      "mode": "omni_reference",
       "bitrate_mode": "standard"
     }
   },
@@ -554,9 +554,9 @@
     "character_refs": [],
     "warnings": [],
     "clip_id": "S92_SH14",
-    "model": "seedance_2_0_mini",
+    "model": "seedance_2_5",
     "resolution": "480p",
-    "audio": false,
+    "audio": true,
     "aspect_ratio": "21:9",
     "identity_role": "image_references",
     "segment_count": 1,
@@ -566,18 +566,18 @@
         "index": 0,
         "duration_s": 5,
         "chain_from": null,
-        "est_credits": 5.0
+        "est_credits": 15.0
       }
     ],
-    "est_credits": 5.0,
+    "est_credits": 15.0,
     "prompt": "The tribunal transcript, scrolled back. A sentence in his own testimony sits directly beside the telemetry, and the two do not agree. Camera: INSERT, static, tight on screen.",
     "generation_payload": {
-      "model": "seedance_2_0_mini",
+      "model": "seedance_2_5",
       "prompt": "The tribunal transcript, scrolled back. A sentence in his own testimony sits directly beside the telemetry, and the two do not agree. Camera: INSERT, static, tight on screen.",
       "aspect_ratio": "21:9",
       "resolution": "480p",
-      "generate_audio": false,
-      "genre": "auto",
+      "generate_audio": true,
+      "mode": "omni_reference",
       "bitrate_mode": "standard"
     }
   },
@@ -595,9 +595,9 @@
     ],
     "warnings": [],
     "clip_id": "S92_SH15",
-    "model": "seedance_2_0_mini",
+    "model": "seedance_2_5",
     "resolution": "480p",
-    "audio": false,
+    "audio": true,
     "aspect_ratio": "21:9",
     "identity_role": "image_references",
     "segment_count": 1,
@@ -607,18 +607,18 @@
         "index": 0,
         "duration_s": 10,
         "chain_from": null,
-        "est_credits": 10.0
+        "est_credits": 30.0
       }
     ],
-    "est_credits": 10.0,
+    "est_credits": 30.0,
     "prompt": "Ody in the tribunal room, and for the first time he is not performing. He says a true thing with nothing to gain by it \u2014 and the room, which has believed him all along, finally goes quiet. Camera: CLOSE, slow push, hold on the silence after.",
     "generation_payload": {
-      "model": "seedance_2_0_mini",
+      "model": "seedance_2_5",
       "prompt": "Ody in the tribunal room, and for the first time he is not performing. He says a true thing with nothing to gain by it \u2014 and the room, which has believed him all along, finally goes quiet. Camera: CLOSE, slow push, hold on the silence after.",
       "aspect_ratio": "21:9",
       "resolution": "480p",
-      "generate_audio": false,
-      "genre": "auto",
+      "generate_audio": true,
+      "mode": "omni_reference",
       "bitrate_mode": "standard",
       "_identity": {
         "role": "image_references",
@@ -641,9 +641,9 @@
     "character_refs": [],
     "warnings": [],
     "clip_id": "S92_SH16",
-    "model": "seedance_2_0_mini",
+    "model": "seedance_2_5",
     "resolution": "480p",
-    "audio": false,
+    "audio": true,
     "aspect_ratio": "21:9",
     "identity_role": "image_references",
     "segment_count": 1,
@@ -653,18 +653,18 @@
         "index": 0,
         "duration_s": 5,
         "chain_from": null,
-        "est_credits": 5.0
+        "est_credits": 15.0
       }
     ],
-    "est_credits": 5.0,
+    "est_credits": 15.0,
     "prompt": "Black. Title: **NOSTOS**. Beneath it, small: *the return.* Camera: INSERT, static.",
     "generation_payload": {
-      "model": "seedance_2_0_mini",
+      "model": "seedance_2_5",
       "prompt": "Black. Title: **NOSTOS**. Beneath it, small: *the return.* Camera: INSERT, static.",
       "aspect_ratio": "21:9",
       "resolution": "480p",
-      "generate_audio": false,
-      "genre": "auto",
+      "generate_audio": true,
+      "mode": "omni_reference",
       "bitrate_mode": "standard"
     }
   }

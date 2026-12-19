@@ -29,16 +29,16 @@ Every shot becomes one clip-generation unit. Pick duration by what's actually ha
 
 - **5s** — a single simple beat: a reaction, an insert, a held gesture. Cheapest and most reliable for AI video coherence — default here when in doubt.
 - **10s** — one continuous camera move (push-in, pan, handheld drift) covering one clear action, or a short exchange.
-- **20s** — reserved for a scene's master/establishing beat or a montage. **Every model we use caps at 15s** (verified against the live catalogue — see `docs/05-model-selection.md`), so a 20s beat is architected, not requested as one call: generate segment A, take its last frame, feed it back as the `start_image` of segment B, and cut on action between them. `break_script.py` does this splitting automatically and emits the chain wiring — a 20s shot becomes `S14_SH1A` + `S14_SH1B`, each 10s, with B's `chain_from` pointing at A. Segments are balanced deliberately (20s → 10+10, never 15+5) because two even halves cut together and a long take followed by a stub does not. Treat "one unbroken 20-second take" as a stitching problem, not a prompt problem.
+- **20s** — reserved for a scene's master/establishing beat or a montage. `seedance_2_5` renders **up to 30s in one call** (verified 2026-12-18), so a 20s beat is now a single generation and needs no stitching at all. Beyond 30s, the join is `video_extension` mode: pass the finished clip as `video_references` with `extension_mode: 'forward'` and the model continues it natively. `break_script.py` still splits and emits the chain wiring for anything over the cap, and segments are balanced deliberately (40s → 20+20, never 30+10) because two even halves cut together and a long take followed by a stub does not.
 
-  > **Unproven as of 2026-08-01.** Passing segment A's *job ID* as segment B's `start_image` — the obvious reading of the above — **fails**: the API resolves the video job to an image whose URL is an `.mp4` and the generation errors out (see `assets/LEDGER.md`, Finding 1). A frame-extraction step is missing: A's last frame has to be rendered to a real image first. Until that is verified, `break_script.py`'s `chain_from` field describes the intent, not a working call, and any 20s beat is really two independent 10s generations held together by prompt text.
+  > **Resolved 2026-12-18.** The July failure — passing segment A's *job ID* as segment B's `start_image`, which resolved to an `.mp4` and errored — is no longer the method. `seedance_2_5` ships a first-class `video_extension` mode, so continuation is a documented parameter rather than the frame-extraction hack that was missing. The 15s cap that forced the split in the first place is also gone (30s). **The old workaround should not be reinstated; the frame-extraction step was never needed.**
 
 ### Shot annotation syntax (parsed by `pipeline/tools/break_script.py`)
 
 ```
 ## SCENE <id> — <SLUGLINE>
 
-[SHOT <n> | <TYPE> | <duration>s | <tier: draft|refine|final> | <camera move (optional)>]
+[SHOT <n> | <TYPE> | <duration>s | <tier: draft|finish_1080|finish_4k> | <camera move (optional)>]
 Action / prompt-seed text goes here. Can span multiple lines.
 Mention CHARACTER_REF: <NAME> when a locked reference image should be attached.
 ```
@@ -49,10 +49,10 @@ Generate each principal character and recurring location **once**, as a small st
 
 **Which role you attach it through is not a detail — it decides how well identity holds.**
 
-- **`image_references`** is the real thing: a persistent identity signal applied across the whole clip. Only the **Seedance 2.0 family** offers it among the models we use.
+- **`image_references`** is the real thing: a persistent identity signal applied across the whole clip, and `seedance_2_5` takes **up to 30 of them**. July recorded the API echoing back `role: "image"` and flagged a possible silent downgrade — **that is settled: it was a synonym.** The catalogue now documents `image_references` as the role and states that role `image` *maps there*. Nothing was ever downgraded.
 - **`start_image`** is the fallback: it pins frame one and then lets identity drift as the clip runs.
 
-This has a consequence that runs against intuition: **`cinematic_studio_3_0` — our final tier — has no `image_references` role at all.** Its media roles are `image`, `start_image`, `end_image`. So the final tier is *not* where a character's look gets established. Lock the face at draft/refine on Seedance (Mini keeps the full reference-role set even at 480p, so drafts are identity-locked too), export a clean frame from the approved take, and hand *that frame* to Cinema Studio as `start_image`.
+This still has one consequence worth keeping: **`cinematic_studio_3_0` has no `image_references` role** — its media roles are `image`, `start_image`, `end_image`. But it is no longer the finish tier. Every tier now runs `seedance_2_5`, which keeps the full reference-role set at every resolution, so identity is locked once and holds from draft through delivery. Use `start_image` to open on an approved keyframe; use `image_references` to hold a face steady through a take. They are different jobs.
 
 `break_script.py` resolves the correct role per model and warns whenever a shot carrying `CHARACTER_REF` lands on a tier that can only pin the first frame.
 
@@ -62,19 +62,19 @@ This keeps faces, costumes and sets consistent across dozens of independently-ge
 
 | Tier | Purpose | Model | Resolution | Audio | Measured cost |
 |---|---|---|---|---|---|
-| **`draft`** | Validate blocking, pacing, composition — fail fast, fail cheap | `seedance_2_0_mini`, identity-locked via `image_references` | 480p | off | **1 cr/s** |
-| **`refine`** | Lock composition + character identity once blocking is approved | `seedance_2_0` (`mode: std`), `image_references` attached | 1080p | off | **9 cr/s** |
-| **`final`** | Hero shots that survived refine — native 21:9 scope + genre control | `cinematic_studio_3_0`, `genre: epic`, identity via `start_image` | 4K | on | **24 cr/s** |
-| **`final_budget`** | 4K volume work where scope framing matters less than shot count | `kling3_0` (`mode: '4k'`), identity via `start_image` | 4K | on | **6 cr/s** |
+| **`draft`** | Validate blocking, pacing, performance and dialogue — fail fast, fail cheap | `seedance_2_5`, identity via `image_references` | 480p | **on** | **3 cr/s** |
+| **`finish_1080`** | Delivery for social and web. **Promotes an approved draft** | `seedance_2_5` + `draft_job_id` | 1080p | on | **16 cr/s** |
+| **`finish_4k`** | Delivery for the film itself. Locked shots only. **Promotes a draft** | `seedance_2_5` + `draft_job_id` | 4K | on | **28 cr/s** |
 
-`final_budget` exists because the preflight numbers refused to follow intuition: **Kling at 4K with audio costs a quarter of Cinema Studio at 4K with audio**, and less per second than Seedance at 1080p. What it gives up is real — no 21:9 (needs a `reframe` pass) and no `image_references` — but for four shots instead of one, that trade is often correct. Full reasoning and the measured table are in `docs/05-model-selection.md`.
+
+The architecture changed in December and it matters more than the rates. The July ladder ran **a different model per tier**, so every step up re-rolled the shot and you lost the take you had approved. `seedance_2_5` **promotes a draft**: a 480p draft can be finalized at 1080p or 4K within **seven days**, rendering the same content. So the thing you approve is the thing that ships, and "watch the whole film before finishing any of it" is now a supported workflow rather than an aspiration. `final_budget` is gone with `kling3_0`, which was removed from the catalogue. Promotion is billed over the draft's full duration, so a promoted shot costs draft **+** finish — budget with `estimate_shot_lifecycle()`.
 
 **Promotion rule:** a shot advances a tier only after an explicit "yes, this reads right" — never auto-promote a batch. Most of the iteration (and most of the failed attempts) should happen entirely in Tier 0, where a bad take costs almost nothing.
 
 ## 6. Cost strategy
 
-- **Preflight, don't guess.** Every `generate_video`/`generate_image` call accepts `get_cost: true`, which returns the credit cost without submitting a job. It's free and instant. Use it before any `final` submission and before any batch over ~10 clips. `break_script.py` prints an estimate for a whole scene up front, but the estimate is derived from measured rates — the preflight is the authority.
-- **Know what the scene costs before you start it.** The nine-shot, 90-second Polyphemus scene runs **90 credits as all-draft** and **800 credits tiered as written**. Those ratios, not the absolute numbers, are the thing to internalise: **per second, draft → final is a 24× multiplier**, and this scene's particular tier mix lands at ~9× its all-draft cost. Re-run the tool after any scene edit; these figures move whenever a shot is added or re-tiered.
+- **Preflight, don't guess.** `estimate_video_cost` / `estimate_image_cost` price a request without submitting it (the old `get_cost: true` flag is accepted but does nothing). They are free and instant. Use one before any finish submission and before any batch over ~10 clips. `break_script.py` prints a whole-scene estimate up front, but it derives from measured rates — the quote is the authority. A quote returns a `quote_ref` you can submit directly.
+- **Know what the scene costs before you start it.** Re-measured 2026-12-18: the nine-shot, 90-second Polyphemus scene runs **270 credits as all-draft** and **1,345 credits tiered as written** — up from 90 and 800 in July, because the draft rate tripled (1 → 3 cr/s). The 60-second trailer is **270 credits**, up from 90. Internalise the ratio, not the absolute: **per second, draft → 4K finish is a 9.3× multiplier** (3 → 28), and promoting rather than re-rolling means you pay 31 cr/s for a finished second, not 28. Re-run the tool after any scene edit.
 - **Check the balance separately, and don't infer it from this page.** It has moved by an order of magnitude twice in two days (1,334 → 986 → 70.6) without anything in this repo touching it. At the balance last checked, even the all-draft scene is out of reach — so the affordable unit of work is a handful of shots, not a scene. See the reachability table in `docs/05-model-selection.md`, and re-check before trusting that too.
 - **Silence is free-ish.** Keep Tier 0 audio off (`generate_audio: false` / `sound: 'off'`) — audio adds cost/complexity for zero benefit while you're only testing blocking.
 - **Batch variations, don't loop calls.** Use the `count` parameter (up to 4) to get several attempts at a shot in a single call, then pick a winner, instead of firing sequential single-result calls.
@@ -96,7 +96,7 @@ Approved Tier 2 clips get pulled into a rough-cut timeline (any NLE) with placeh
 
 - a **shot list** (CSV) — flat and human-scannable, one row per shot
 - **per-clip generation payloads** (JSON) — the exact `params` dict to hand to `generate_video`, with model, resolution, aspect ratio, audio and genre already resolved from the tier
-- **segment chaining** for any shot over the 15s model cap, with each segment's `chain_from` wired to the previous segment
+- **segment chaining** for any shot over the 30s model cap, with each segment's `chain_from` wired to the previous segment for `video_extension`
 - a **cost estimate** per tier and per scene, from the measured rates in `models.py`
 - **warnings** where a shot collides with a real model constraint — an unsupported duration, a missing 21:9, or a character reference landing on a tier that can only pin the first frame
 
@@ -124,11 +124,11 @@ The board restates nothing: shot numbers come from the JSON and per-second rates
 
 Verified against the live catalogue and priced with real `get_cost` preflights on **2026-07-26**. Constraints and measured rates live in `pipeline/tools/models.py`; the reasoning behind each choice is in `docs/05-model-selection.md`. Re-verify with `models_explore` before any large batch.
 
-- **Draft:** `seedance_2_0_mini` — 4–15s, 480p/720p, 21:9, full reference-role set including `image_references`
-- **Refine:** `seedance_2_0` at `mode: std` — 4–15s, up to 4K (we hold at 1080p to keep the tier cheap), 21:9, `image_references`
-- **Final:** `cinematic_studio_3_0` — 4–15s, up to 4K, 21:9, `genre` hint; **`start_image` only, no `image_references`**
-- **Final (budget):** `kling3_0` at `mode: '4k'` — 3–15s, 4K, **16:9 only**, `start_image` only
+- **Draft:** `seedance_2_5` — 4–30s, 480p/720p/1080p/4K, 21:9, native audio, full reference-role set including `image_references` (max 30). Promotable for 7 days.
+- **Finish (1080p / 4K):** the same `seedance_2_5` draft, promoted via `draft_job_id`. Not a separate model and not a re-roll.
+- **Retired:** `seedance_2_0_mini`, `seedance_2_0` and `kling3_0` were all removed from the catalogue between July and December 2026. `cinematic_studio_3_0` survives but is unused and its 24 cr/s rate is **unverified since July**.
 
-`veo3_1_lite` was dropped from the draft tier: its durations are the discrete set {4, 6, 8}, so it cannot render our 5s or 10s standard units, and it has no `image_references`.
+
+`veo3_1_lite` was dropped from the draft tier back in July: its durations are the discrete set {4, 6, 8}, so it cannot render our 5s or 10s standard units.
 
 Costs move with plan and load — treat the measured table as a planning tool and `get_cost: true` as the authority.

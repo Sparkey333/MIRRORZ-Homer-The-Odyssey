@@ -2,27 +2,39 @@
 """
 models.py -- verified Higgsfield model registry for the NOSTOS pipeline.
 
-Every constraint below was read off the live Higgsfield catalogue via
-`models_explore(action='list', type='video')` and every credit rate was
-measured with a real `get_cost: true` preflight (which returns a price
-without submitting a job). Verified 2026-07-26.
+Constraints are read off the live catalogue via `models_explore(action='list',
+type='video')`; credit rates are measured with `estimate_video_cost` /
+`estimate_image_cost`, which price a request without submitting it.
 
-Re-verify periodically -- catalogues and prices move. To re-check:
+    VERIFIED 2026-12-18. Supersedes the 2026-07-26 registry entirely.
 
-    models_explore(action='list', type='video')
-    generate_video(params={... , 'get_cost': True})
+The July registry is not in here any more, because none of it exists:
+`seedance_2_0_mini`, `seedance_2_0` and `kling3_0` were all removed from the
+catalogue between July and December. Anything citing those model ids or their
+rates (1 / 9 / 24 / 6 cr/s) is reading a dead document.
 
-Cost is strictly linear in duration -- confirmed by preflighting two
-independent points per model and checking them against the per-second rate:
-seedance_2_0 @1080p 15s = 135cr (15 x 9), cinematic_studio_3_0 @4K+audio
-5s = 120cr (5 x 24). Both matched exactly, so `credits_per_second x seconds`
-is a sound estimator rather than an approximation.
+Two long-standing pipeline defects were closed by the platform, not by us:
 
-Nothing here is guessed.
+  * CHAINING. July's note that "identity drift across a cut is unsolved, and
+    feeding job A's id in as job B's `start_image` resolves to an .mp4" is
+    obsolete. `seedance_2_5` has a first-class `video_extension` mode, so a
+    shot longer than the cap is a mode, not a frame-extraction hack.
+
+  * `image_references`. July recorded it being "silently coerced" to `image`
+    and flagged a possible quality downgrade. It was never a downgrade: the
+    catalogue now documents `image_references` as the real role and states
+    that role `image` *maps there*. It was a synonym the whole time.
+
+Rates are strictly linear in duration; the three seedance_2_5 points below
+were each measured at 10s and divided out. Re-measure before any large spend.
+
+Nothing here is guessed. Anything unmeasured is marked UNVERIFIED.
 """
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+
+VERIFIED_ON = "2026-12-18"
 
 
 @dataclass(frozen=True)
@@ -36,12 +48,18 @@ class VideoModel:
     duration_options: tuple[int, ...] | None = None
     resolutions: tuple[str, ...] = ()
     aspect_ratios: tuple[str, ...] = ()
-    # Media roles the model actually accepts. This is the big one -- identity
-    # lock only works through roles the model declares.
+    # Media roles the model actually accepts. Identity lock only works through
+    # roles the model declares.
     media_roles: tuple[str, ...] = ()
     # Measured credits-per-second at the config named in `rate_basis`.
     credits_per_second: float = 0.0
     rate_basis: str = ""
+    # True when a cheap draft can be promoted to a finish resolution against
+    # the SAME content, rather than re-rolled as a fresh generation.
+    promotable: bool = False
+    # True when the model can extend an existing clip natively.
+    extendable: bool = False
+    verified: bool = True
     extra_params: dict = field(default_factory=dict)
 
     @property
@@ -84,10 +102,10 @@ class VideoModel:
         """
         The role to attach a locked character/location reference through.
 
-        `image_references` is the real thing -- a persistent identity signal
-        applied across the whole clip. `start_image` is the fallback: it only
-        pins frame one, so identity can drift as the clip runs. Models that
-        offer neither cannot be identity-locked at all.
+        `image_references` is the persistent identity signal, applied across the
+        whole clip (max 30 on seedance_2_5). `start_image` pins frame one only,
+        so it is the right choice for animating an approved keyframe and the
+        wrong one for holding a face steady through a long take.
         """
         if "image_references" in self.media_roles:
             return "image_references"
@@ -97,33 +115,13 @@ class VideoModel:
 
 
 # --- The registry -----------------------------------------------------------
-# Only models this pipeline actually uses. The full catalogue is much larger;
-# these are the ones that survived the selection in docs/05-model-selection.md.
 
-SEEDANCE_MINI = VideoModel(
-    model_id="seedance_2_0_mini",
-    label="Seedance 2.0 Mini",
-    duration_range=(4, 15),
-    resolutions=("480p", "720p"),
-    aspect_ratios=("auto", "16:9", "9:16", "4:3", "3:4", "1:1", "21:9"),
-    media_roles=(
-        "start_image",
-        "end_image",
-        "image_references",
-        "video_references",
-        "audio_references",
-    ),
-    credits_per_second=1.0,
-    rate_basis="480p, generate_audio=false (measured: 5s=5cr, 10s=10cr)",
-    extra_params={"genre": "auto", "bitrate_mode": "standard"},
-)
-
-SEEDANCE = VideoModel(
-    model_id="seedance_2_0",
-    label="Seedance 2.0",
-    duration_range=(4, 15),
+SEEDANCE_25 = VideoModel(
+    model_id="seedance_2_5",
+    label="Seedance 2.5",
+    duration_range=(4, 30),
     resolutions=("480p", "720p", "1080p", "4k"),
-    aspect_ratios=("auto", "16:9", "9:16", "4:3", "3:4", "1:1", "21:9"),
+    aspect_ratios=("auto", "21:9", "16:9", "4:3", "1:1", "3:4", "9:16"),
     media_roles=(
         "start_image",
         "end_image",
@@ -131,40 +129,54 @@ SEEDANCE = VideoModel(
         "video_references",
         "audio_references",
     ),
-    credits_per_second=9.0,
-    rate_basis="1080p, mode=std, generate_audio=false (measured: 10s=90cr)",
-    extra_params={"mode": "std", "genre": "auto"},
+    # 480p draft with audio. Measured 2026-12-18: 10s = 30cr.
+    credits_per_second=3.0,
+    rate_basis="480p draft, generate_audio=true (measured 10s=30cr)",
+    promotable=True,
+    extendable=True,
+    extra_params={"mode": "omni_reference", "bitrate_mode": "standard"},
 )
 
+# Still in the catalogue, but NOT re-priced in December. The 24 cr/s figure
+# below is the July measurement and should be treated as stale until
+# re-measured. seedance_2_5 covers every job we currently give this model,
+# at a known price, with a longer cap -- so there has been no reason to.
 CINEMATIC_STUDIO = VideoModel(
     model_id="cinematic_studio_3_0",
     label="Cinema Studio Video 3.0",
     duration_range=(4, 15),
     resolutions=("480p", "720p", "1080p", "4k"),
     aspect_ratios=("auto", "21:9", "16:9", "4:3", "1:1", "3:4", "9:16"),
-    # NOTE: no `image_references`. Identity lock here is start_image only.
     media_roles=("image", "start_image", "end_image"),
     credits_per_second=24.0,
-    rate_basis="4k, generate_audio=true (measured: 10s=240cr); "
-    "1080p silent measured at 10cr/s (10s=100cr)",
+    rate_basis="UNVERIFIED -- July 2026 measurement, not re-checked in December",
+    promotable=False,
+    verified=False,
     extra_params={"genre": "epic"},
 )
 
-KLING3 = VideoModel(
-    model_id="kling3_0",
-    label="Kling v3.0",
-    duration_range=(3, 15),
-    resolutions=("std", "pro", "4k"),  # exposed as `mode`, not `resolution`
-    # NOTE: no 21:9. Scope framing needs a crop or a `reframe` pass.
-    aspect_ratios=("16:9", "9:16", "1:1"),
-    media_roles=("start_image", "end_image"),
-    credits_per_second=6.0,
-    rate_basis="mode=4k, sound=on (measured: 10s=60cr)",
-    extra_params={"mode": "4k", "sound": "on"},
+# Replaced kling3_0, which no longer exists. Catalogue constraints read
+# 2026-12-18; rate NOT measured.
+KLING_45 = VideoModel(
+    model_id="kling_4_5_preview",
+    label="Kling 4.5 Preview",
+    duration_range=(3, 45),
+    resolutions=("480p", "1080p"),
+    aspect_ratios=("21:9", "16:9", "4:3", "1:1", "3:4", "9:16", "auto"),
+    media_roles=("start_image", "end_image", "image_references"),
+    credits_per_second=0.0,
+    rate_basis="UNVERIFIED -- not measured. Price before use.",
+    promotable=True,
+    verified=False,
 )
 
 
 # --- Tiers ------------------------------------------------------------------
+# The July ladder ran each tier on a DIFFERENT model, so every step up re-rolled
+# the shot and you lost the take you had approved. The December ladder runs one
+# model and promotes the draft, so the thing you approve is the thing that
+# ships. `promote_from` marks a tier that finishes existing content rather than
+# generating new content.
 
 @dataclass(frozen=True)
 class Tier:
@@ -173,63 +185,76 @@ class Tier:
     resolution: str
     audio: bool
     purpose: str
-    # Multiplier applied to the model's base rate for this tier's config.
-    rate_multiplier: float = 1.0
+    credits_per_second_override: float | None = None
+    # When set, this tier is reached by finalizing a draft job id, not by a
+    # fresh generation. Promotion renders the draft's full duration and is
+    # billed for it; the requested `duration` is ignored.
+    promote_from: str | None = None
 
     @property
     def credits_per_second(self) -> float:
-        return self.model.credits_per_second * self.rate_multiplier
+        if self.credits_per_second_override is not None:
+            return self.credits_per_second_override
+        return self.model.credits_per_second
 
 
 TIERS: dict[str, Tier] = {
     "draft": Tier(
         name="draft",
-        model=SEEDANCE_MINI,
+        model=SEEDANCE_25,
         resolution="480p",
-        audio=False,
-        purpose="Validate blocking, pacing and composition. Fail fast, fail cheap.",
+        audio=True,
+        purpose=(
+            "Validate blocking, pacing, performance and dialogue. Promotable for "
+            "seven days, so an approved draft is never re-rolled."
+        ),
+        credits_per_second_override=3.0,
     ),
-    "refine": Tier(
-        name="refine",
-        model=SEEDANCE,
+    "finish_1080": Tier(
+        name="finish_1080",
+        model=SEEDANCE_25,
         resolution="1080p",
-        audio=False,
-        purpose="Lock composition and character identity once blocking is approved.",
+        audio=True,
+        purpose="Delivery for social and web. Promote an approved draft.",
+        credits_per_second_override=16.0,
+        promote_from="draft",
     ),
-    "final": Tier(
-        name="final",
-        model=CINEMATIC_STUDIO,
+    "finish_4k": Tier(
+        name="finish_4k",
+        model=SEEDANCE_25,
         resolution="4k",
         audio=True,
-        purpose="Ships. Only for shots that survived refine review.",
-    ),
-    # Cost-saving alternate for the final tier. Measured at 6 cr/s against
-    # cinematic_studio_3_0's 24 cr/s -- 4x cheaper at 4K with audio -- but it
-    # cannot do 21:9 and cannot take image_references, so identity has to come
-    # in through a locked start frame and scope framing needs a reframe pass.
-    "final_budget": Tier(
-        name="final_budget",
-        model=KLING3,
-        resolution="4k",
-        audio=True,
-        purpose="4K final at 1/4 the credits. 16:9 only; needs a locked start frame.",
+        purpose="Delivery for the film itself. Only for locked shots.",
+        credits_per_second_override=28.0,
+        promote_from="draft",
     ),
 }
 
-# Project-wide framing. Cinemascope, because this is a film.
+# Measured image rates, 2026-12-18. The server routes by `use_case`:
+# film_story -> seedream_5_5, illustration -> nano_banana_3. That routing is
+# what enforces the dual-render split in docs/06-dual-render-mechanic.md, so
+# do not pin the model by hand and lose it.
+IMAGE_CREDITS = {"2k": 1.5, "4k": 2.5}
+
+# Project-wide framing. Cinemascope, because this is a film. Vertical cutdowns
+# for distribution are generated at 9:16 as their own shots, not cropped.
 PROJECT_ASPECT = "21:9"
+SOCIAL_ASPECT = "9:16"
+
+DEFAULT_TIER = "draft"
 
 
 def plan_segments(duration_s: int, tier: Tier) -> list[int]:
     """
-    Split a requested shot duration into segments the model can actually render.
+    Split a requested shot duration into segments the model can render.
 
-    Every model we use caps at 15s, so a 20s beat is a stitching problem, not a
-    prompt problem: generate segment A, take its last frame, feed it back as the
-    `start_image` of segment B, and cut on action between them.
+    With a 30s cap this almost never splits; most shots are one segment. When a
+    beat does exceed the cap, the join is `video_extension` mode -- pass the
+    previous clip as `video_references` with `extension_mode='forward'` -- not
+    the frame-extraction hack the July pipeline attempted and never got working.
 
-    Segments are balanced rather than greedy -- a 20s beat becomes 10+10, not
-    15+5, because two even halves cut together far better than a long take
+    Segments are balanced rather than greedy: a 40s beat becomes 20+20, not
+    30+10, because two even halves cut together far better than a long take
     followed by a stub.
     """
     cap = tier.model.max_duration
@@ -247,8 +272,41 @@ def plan_segments(duration_s: int, tier: Tier) -> list[int]:
 
 
 def estimate_credits(duration_s: int, tier: Tier) -> float:
-    """Estimated credit cost. Always confirm with get_cost before submitting."""
+    """
+    Estimated credit cost. Always confirm with estimate_video_cost before
+    submitting -- this is an estimator, not a quote.
+    """
+    if not tier.model.verified:
+        raise ValueError(
+            f"Tier {tier.name!r} runs on {tier.model.model_id!r}, whose rate is "
+            f"{tier.model.rate_basis}. Measure it with estimate_video_cost first."
+        )
     return sum(seg * tier.credits_per_second for seg in plan_segments(duration_s, tier))
+
+
+def estimate_shot_lifecycle(duration_s: int, finish: str = "finish_1080") -> dict:
+    """
+    What one shot costs from first draft to delivery.
+
+    Promotion is billed over the draft's full duration, so the honest number for
+    a shot is draft + finish, not finish alone. This is the figure to budget
+    with: drafting is only cheap if you accept that most drafts stay drafts.
+    """
+    draft = TIERS["draft"]
+    finish_tier = tier_for(finish)
+    if finish_tier.promote_from is None:
+        raise ValueError(f"Tier {finish!r} is not a promotion tier.")
+
+    draft_cost = estimate_credits(duration_s, draft)
+    finish_cost = estimate_credits(duration_s, finish_tier)
+    return {
+        "seconds": duration_s,
+        "draft_credits": draft_cost,
+        "finish_credits": finish_cost,
+        "total_if_promoted": draft_cost + finish_cost,
+        "finish_tier": finish_tier.name,
+        "promotion_window_days": 7,
+    }
 
 
 def tier_for(name: str) -> Tier:
